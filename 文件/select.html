@@ -1,0 +1,409 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>银饰选片</title><style>
+body{margin:0;background:#f6f4f0;color:#302923;font:15px system-ui}main,nav{width:min(92%,610px);margin:auto}header{position:sticky;top:0;background:#f6f4f0f5;border-bottom:1px solid #ddd7cd}nav,label{display:flex;align-items:center;justify-content:space-between;padding:14px 0}button{background:#362d28;color:white;border:none;border-radius:30px;padding:10px 17px;cursor:pointer}article{background:white;margin-bottom:32px;padding:12px;border-radius:12px}article:has(:checked){outline:3px solid #936344}img{width:100%;display:block;cursor:zoom-in;border-radius:6px}label{cursor:pointer;gap:10px}input{accent-color:#936344;width:21px;height:21px}dialog{padding:0;border:none}dialog img{max-height:90vh;object-fit:contain;cursor:zoom-out}dialog::backdrop{background:#171311dd}small{letter-spacing:3px;color:#916343}textarea{width:95%;height:95px}article{scroll-margin-top:85px}#picks a{display:inline-block;padding:10px;color:#784326}label{font-weight:600}label:hover{color:#936344}input{cursor:pointer}article:has(:checked) label{color:#936344} main,nav{width:min(94%,1540px)}.row{display:flex;overflow-x:auto;gap:14px;padding:5px 4px 14px;scroll-snap-type:x proximity}article{flex:0 0 clamp(185px,17vw,340px);margin:0;scroll-snap-align:start;padding:9px}article img{aspect-ratio:1;object-fit:contain}h2{margin:26px 0 6px;font-size:18px}label{font-size:14px;padding:8px 0 14px}header{z-index:2}dialog img{width:auto;max-width:93vw}article p{overflow-wrap:anywhere}input[type=file]{width:100%}[hidden]{display:none!important}.actions{display:flex;gap:5px;margin-top:10px}.actions button{font-size:13px;padding:8px;flex:auto}.actions button:last-child,#trash{background:#f1e5de;color:#893c30}article textarea{height:58px;margin-top:8px;box-sizing:border-box;width:100%;padding:6px}article:has(:checked) button:first-child{background:#925635}nav{flex-wrap:wrap;gap:5px}#idea{width:min(470px,82vw);padding:22px;border-radius:18px;background:#faf8f5;color:#352c24}#idea input[type=number]{width:65px;height:32px}#idea textarea{width:100%;box-sizing:border-box;border:1px solid #d4cabe;border-radius:9px;padding:10px;height:72px}#idea label{justify-content:flex-start;padding:5px 0}#idea img{width:48px;height:48px;object-fit:cover;cursor:pointer}#idea button,h2 button,#newStyle{background:#835335}h2 button{margin-left:12px;padding:7px 12px}#idea #dismiss{float:right;background:#eee6de;color:#44372d}#idea button:disabled{opacity:.5}#idea p{font-size:14px}#idea details{background:#f7f3ef;padding:12px;border-radius:10px;margin:8px 0 12px}#idea summary{cursor:pointer;font-weight:600}#shotList p{line-height:1.55;font-size:13px;margin:6px 0}#wearPicker{width:min(960px,92vw);max-height:85vh;border-radius:16px;padding:0 16px 18px;color:#352c24}#wearPicker small{letter-spacing:0}.wearNav{position:sticky;top:0;background:white;padding:12px 0;display:flex;align-items:center;justify-content:space-between}#wearGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}#wearGrid button,#wearTabs button{background:#f4eee7;color:#463224;padding:6px;border-radius:9px;overflow-wrap:anywhere}#wearGrid img{width:100%;aspect-ratio:1;object-fit:contain;cursor:pointer;margin-bottom:6px}#wearTabs button{margin:10px 4px}#wearPicker button.on{background:#754629;color:white}#shotList button{width:100%;text-align:left}nav{gap:4px}#addPhoto{width:min(760px,94vw);padding:24px;border-radius:16px;color:#352c24;background:#faf9f5}#addPhoto label{justify-content:flex-start;font-size:14px;padding:10px 0;border-bottom:1px solid #e5ded5}#addPhoto input{flex:none}#addPhoto textarea{width:100%;box-sizing:border-box;padding:10px;border-radius:8px;height:75px}#pickPose,#closePhoto{background:#eee4da;color:#683c24;margin-top:8px}#photoPrompt{background:#eee4da;color:#683c24;margin:8px 0 0 6px}#photoPrompt:disabled{opacity:.45}#photoCopy{background:#835335}#photoCopy:disabled{opacity:.45}#photoOutput{height:160px!important}#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,12px);background:#2f2a25;color:#fff;padding:10px 16px;border-radius:22px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:5;max-width:86vw;text-align:center}#toast.show{opacity:1;transform:translate(-50%,0)}#trash{display:none}#delDlg{width:min(390px,86vw);padding:22px;border-radius:16px;color:#352c24;background:#faf8f5}#delDlg h2{margin:0 0 8px}#delDlg p{margin:8px 0;line-height:1.6}#delDlg .delBtns{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}#delDlg #delCancel{background:#eee6de;color:#44372d}#delDlg #delOk{background:#a33a2a}#photoRefs{margin:10px 0;border-top:1px solid #e5ded5;padding-top:10px}#photoRefs .refHead{display:flex;flex-direction:column;gap:2px;margin-bottom:6px;font-size:14px}#photoRefs small{letter-spacing:0;color:#8a7a6b;font-size:12px;overflow-wrap:anywhere}#photoRefGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-height:430px;overflow-y:auto;padding:6px;background:#f5f0ea;border-radius:10px}#photoRefGrid button{padding:0;background:#fff;border-radius:8px;overflow:hidden;border:2px solid transparent}#photoRefGrid button.on{border-color:#936344}#photoRefGrid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;pointer-events:none}.revision{width:100%;margin-top:8px;background:#895733}.receipt{font-size:12px;line-height:1.55;color:#765644;margin-top:6px}h2 button:disabled{opacity:.55}.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}.tags button,.extra button{background:#f4eee8;color:#704e38;font-size:12px;padding:6px 9px}.tags button[aria-pressed=true]{background:#845538;color:white}.extra{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}#revDialog{padding:20px;width:min(430px,82vw);border-radius:16px}#revDialog img{width:100%;height:190px;object-fit:contain}#revDialog textarea{width:100%;height:120px;box-sizing:border-box;padding:8px;margin:10px 0}#revDialog button{margin:4px;padding:9px 13px}#revDialog p{font-size:14px;line-height:1.6}#editPhoto{width:min(510px,94vw);max-height:90vh;box-sizing:border-box;padding:24px;border:0;border-radius:20px;background:#fffdf9;color:#332a23;box-shadow:0 20px 70px #20160c30}#editPhoto::backdrop{background:#211b1766;backdrop-filter:blur(4px)}
+#editPhoto .intro{display:flex;align-items:center;gap:15px;padding-bottom:18px;border-bottom:1px solid #e9e3dc}#editPhoto img{width:80px;height:80px;object-fit:cover;border-radius:12px;cursor:default}#editPhoto h2{margin:5px 0;font-size:21px}#editPhoto .x{margin-left:auto;align-self:flex-start;background:#f3eee8;color:#483728;font-size:20px;padding:4px;width:33px;height:33px}#editPhoto .tags{gap:8px}#editPhoto .tags button{padding:8px 13px;font-size:13px}#editPhoto .tags button[aria-pressed=true]{color:white;background:#875737}#editPhoto textarea{display:block;box-sizing:border-box;width:100%;margin:9px 0 0;padding:12px;border:1px solid #ddd5ca;background:white;font:inherit;resize:vertical;border-radius:10px;outline-color:#946443}#editPhoto .caption{font-size:14px;font-weight:600;margin:18px 0 0}#editPhoto .buttons{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:18px}#editPhoto .revision{width:auto;margin:0;padding:11px 24px}#editPhoto .extra{margin:0}#editPhoto .extra button{background:none;color:#715843;font-size:13px}#editPhoto .receipt{margin:10px 0 0;text-align:right;font-size:12px}#editPhoto small{letter-spacing:1px}article .actions button{white-space:nowrap}
+#zoomDlg{background:transparent;overflow:visible}
+.zoomBtn{position:fixed;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;background:#2f2a25cc;color:#fff;font-size:32px;line-height:1;padding:0 0 4px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20}
+#zoomPrev{left:2vw}#zoomNext{right:2vw}
+.zoomBtn:disabled{opacity:.25;cursor:default}
+#zoomIdx{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#2f2a25cc;color:#fff;font-size:13px;padding:6px 14px;border-radius:16px;letter-spacing:1px;z-index:20}
+#zoomDlg img{max-width:84vw}
+</style>
+<header><nav><b id=count></b><button id=trash>回收站</button><button id=show>查看待重做</button><button id="newStyle">＋ 设计新款</button></nav></header><main><p><small>SILVER / 01 — 25</small><h1>银饰选片</h1><small id="previewStatus"></small><br>点击图片放大，勾选可多选。<br>每款一行，左右滑动查看更多。勾选需要重新生成的图片。<p id=summary hidden><span id=picks></span><textarea readonly></textarea><button id=copyList>复制重生成清单</button></p><section></section></main><div id=toast></div><dialog id="zoomDlg"><img><button id="zoomPrev" class="zoomBtn" aria-label="上一张">‹</button><button id="zoomNext" class="zoomBtn" aria-label="下一张">›</button><span id="zoomIdx"></span></dialog><dialog id="revDialog"><button id="revClose" style="float:right">关闭</button><h3>修改请求</h3><img id="revImg"><textarea id="revText" readonly></textarea><p id="revMsg" role="status"></p><button id="revPic">单独复制图片</button><button id="revWords">单独复制提示词</button></dialog><script>
+const previews={}
+function countLoaded(){
+ const imgs=[...document.querySelectorAll('section article img')];
+ const count=imgs.filter(x=>x.naturalWidth>0).length;
+ document.getElementById('previewStatus').textContent='已加载 '+count+' / '+imgs.length+' 张预览';
+}
+const data=[["02 · 黑衣自然光", "https://chatgpt.com/api/library/files/libfile_fde3_f-27800fddbdec81919d807d733d000ac2_017c501e9d94819190ba8ddef00a8870/download"], ["02 · 暖色柔光", "https://chatgpt.com/api/library/files/libfile_fde3_f-b74d2bd9e4f88191b6dfdce51d3610a7_017c501e9d94819190ba8ddef00a8870/download"], ["", ""], ["", ""], ["", ""], ["", ""], ["", ""], ["", ""], ["", ""], ["03 · 琥珀色十字架骷髅戒指 / 亚麻主图", "../US/产品/03_琥珀色十字架骷髅戒指/01_亚麻主图.png"], ["03 · 琥珀色十字架骷髅戒指 / 佩戴示意", "../US/产品/03_琥珀色十字架骷髅戒指/02_佩戴示意.png"], ["", ""], ["", ""], ["", ""], ["", ""], ["03 · 琥珀色十字架骷髅戒指 / 星芒特写", "../US/产品/03_琥珀色十字架骷髅戒指/06_星芒特写.png"], ["", ""], ["04 · 羊角星芒戒指 / 亚麻主图", "../US/产品/04_羊角星芒戒指/01_亚麻主图.png"], ["", ""], ["", ""], ["", ""], ["", ""], ["", ""], ["03 · 琥珀色十字架骷髅戒指 / 白底全貌", "../US/产品/03_琥珀色十字架骷髅戒指/05_白底全貌.png"], ["", ""], ["04 · 羊角星芒戒指 / 羊角微距", "产品/04_羊角星芒戒指/03_羊角微距.png"], ["", ""], ["04 · 羊角星芒戒指 / 白底侧面", "产品/04_羊角星芒戒指/05_白底侧面.png"], ["05 · 星芒猫爪黄宝石戒指 / 大理石主图", "产品/05_星芒猫爪黄宝石戒指/01_大理石主图.png"], ["", ""], ["05 · 星芒猫爪黄宝石戒指 / 微距细节", "产品/05_星芒猫爪黄宝石戒指/03_微距细节.png"], ["05 · 星芒猫爪黄宝石戒指 / 深色氛围图", "产品/05_星芒猫爪黄宝石戒指/04_深色氛围图.png"], ["", ""], ["", ""], ["", ""], ["", ""], ["06 · 蝠翼双晶心戒指 / 大理石主图", "产品/06_蝠翼双晶心戒指/01_大理石主图.png"], ["", ""], ["", ""], ["06 · 蝠翼双晶心戒指 / 深色氛围图", "产品/06_蝠翼双晶心戒指/04_深色氛围图.png"], ["", ""], ["10 · 星芒奔跃宽戒 / 大理石主图", "产品/10_星芒奔跃宽戒/01_大理石主图.png"], ["10 · 星芒奔跃宽戒 / 上身图", "产品/10_星芒奔跃宽戒/02_上身图.png"], ["10 · 星芒奔跃宽戒 / 微距细节", "产品/10_星芒奔跃宽戒/03_微距细节.png"], ["10 · 星芒奔跃宽戒 / 深色氛围图", "产品/10_星芒奔跃宽戒/04_深色氛围图.png"], ["10 · 星芒奔跃宽戒 / 白底结构", "产品/10_星芒奔跃宽戒/05_白底结构.png"], ["11 · 哥特教堂珍珠戒指 / 大理石主图", "产品/11_哥特教堂珍珠戒指/01_大理石主图.png"], ["", ""], ["11 · 哥特教堂珍珠戒指 / 微距细节", "产品/11_哥特教堂珍珠戒指/03_微距细节.png"], ["11 · 哥特教堂珍珠戒指 / 深色氛围图", "产品/11_哥特教堂珍珠戒指/04_深色氛围图.png"], ["11 · 哥特教堂珍珠戒指 / 白底结构", "产品/11_哥特教堂珍珠戒指/05_白底结构.png"], ["05 · 星芒猫爪黄宝石戒指 / 白底斜前", "产品/05_星芒猫爪黄宝石戒指/06_白底斜前.png"], ["03 · 琥珀色十字架骷髅戒指 / 暗石氛围", "产品/03_琥珀色十字架骷髅戒指/07_暗石氛围.png"], ["12 · 双玫瑰星芒十字戒指 / 大理石主图", "产品/12_双玫瑰星芒十字戒指/01_大理石主图.png"], ["12 · 双玫瑰星芒十字戒指 / 上身图", "产品/12_双玫瑰星芒十字戒指/02_上身图.png"], ["12 · 双玫瑰星芒十字戒指 / 微距细节", "产品/12_双玫瑰星芒十字戒指/03_微距细节.png"], ["12 · 双玫瑰星芒十字戒指 / 深色氛围图", "产品/12_双玫瑰星芒十字戒指/04_深色氛围图.png"], ["12 · 双玫瑰星芒十字戒指 / 白底结构", "产品/12_双玫瑰星芒十字戒指/05_白底结构.png"], ["13 · 王冠天使红心戒指 / 大理石主图", "产品/13_王冠天使红心戒指/01_大理石主图.png"], ["", ""], ["13 · 王冠天使红心戒指 / 微距细节", "产品/13_王冠天使红心戒指/03_微距细节.png"], ["13 · 王冠天使红心戒指 / 深色氛围图", "产品/13_王冠天使红心戒指/04_深色氛围图.png"], ["13 · 王冠天使红心戒指 / 白底结构", "产品/13_王冠天使红心戒指/05_白底结构.png"], ["14 · 骨手玫瑰红心戒指 / 大理石主图", "产品/14_骨手玫瑰红心戒指/01_大理石主图.png"], ["14 · 骨手玫瑰红心戒指 / 上身图", "产品/14_骨手玫瑰红心戒指/02_上身图.png"], ["", ""], ["", ""], ["14 · 骨手玫瑰红心戒指 / 白底结构", "产品/14_骨手玫瑰红心戒指/05_白底结构.png"], ["", ""], ["15 · 月光蝴蝶结星芒戒指 / 上身图", "产品/15_月光蝴蝶结星芒戒指/02_上身图.png"], ["", ""], ["", ""], ["15 · 月光蝴蝶结星芒戒指 / 白底结构", "产品/15_月光蝴蝶结星芒戒指/05_白底结构.png"], ["", ""], ["16 · 镂空蝴蝶结红石戒指 / 上身图", "产品/16_镂空蝴蝶结红石戒指/02_上身图.png"], ["", ""], ["", ""], ["16 · 镂空蝴蝶结红石戒指 / 白底结构", "产品/16_镂空蝴蝶结红石戒指/05_白底结构.png"], ["", ""], ["17 · 猫咪蝴蝶结粉晶戒指 / 上身图", "产品/17_猫咪蝴蝶结粉晶戒指/02_上身图.png"], ["", ""], ["17 · 猫咪蝴蝶结粉晶戒指 / 深色氛围图", "产品/17_猫咪蝴蝶结粉晶戒指/04_深色氛围图.png"], ["17 · 猫咪蝴蝶结粉晶戒指 / 白底结构", "产品/17_猫咪蝴蝶结粉晶戒指/05_白底结构.png"], ["18 · 羽翼睡天使粉花戒指 / 大理石主图", "产品/18_羽翼睡天使粉花戒指/01_大理石主图.png"], ["", ""], ["", ""], ["", ""], ["18 · 羽翼睡天使粉花戒指 / 白底结构", "产品/18_羽翼睡天使粉花戒指/05_白底结构.png"], ["13 · 王冠天使红心戒指 / 黑衣上身", "产品/13_王冠天使红心戒指/06_黑衣上身.png"], ["17 · 猫咪蝴蝶结粉晶戒指 / 大理石斜侧主图", "产品/17_猫咪蝴蝶结粉晶戒指/06_大理石斜侧主图.png"], ["", ""], ["14 · 骨手玫瑰红心戒指 / 骨节微距", "产品/14_骨手玫瑰红心戒指/06_骨节微距.png"], ["", ""], ["16 · 镂空蝴蝶结红石戒指 / 戒肩雕刻微距", "产品/16_镂空蝴蝶结红石戒指/08_戒肩雕刻微距.png"], ["16 · 镂空蝴蝶结红石戒指 / 黑色丝绒氛围", "产品/16_镂空蝴蝶结红石戒指/09_黑色丝绒氛围.png"], ["", ""], ["", ""], ["15 · 月光蝴蝶结星芒戒指 / 铆钉微距", "产品/15_月光蝴蝶结星芒戒指/08_铆钉微距.png"], ["15 · 月光蝴蝶结星芒戒指 / 蓝色丝绸氛围", "产品/15_月光蝴蝶结星芒戒指/09_蓝色丝绸氛围.png"], ["14 · 骨手玫瑰红心戒指 / 暗夜玫瑰", "产品/14_骨手玫瑰红心戒指/100_暗夜玫瑰.png"], ["16 · 镂空蝴蝶结红石戒指 / 大理石戒肩主图", "产品/16_镂空蝴蝶结红石戒指/101_大理石戒肩主图.png"], ["18 · 羽翼睡天使粉花戒指 / 暖光上身", "产品/18_羽翼睡天使粉花戒指/102_暖光上身.png"], ["", ""], ["", ""], ["", ""], ["05 · 星芒猫爪黄宝石戒指 / 黑袖佩戴", "产品/05_星芒猫爪黄宝石戒指/106_黑袖佩戴.png"], ["", ""], ["", ""], ["", ""], ["", ""], ["20 · 卷角兜帽天使红滴戒指 / 大理石主图", "产品/20_卷角兜帽天使红滴戒指/01_大理石主图.png"], ["", ""], ["20 · 卷角兜帽天使红滴戒指 / 微距细节", "产品/20_卷角兜帽天使红滴戒指/03_微距细节.png"], ["", ""], ["20 · 卷角兜帽天使红滴戒指 / 白底结构", "产品/20_卷角兜帽天使红滴戒指/05_白底结构.png"], ["", ""], ["", ""], ["04 · 羊角星芒戒指 / 黑底侧光上身", "产品/04_羊角星芒戒指/02_黑底侧光上身.png"], ["15 · 月光蝴蝶结星芒戒指 / 黑袖侧光上身", "产品/15_月光蝴蝶结星芒戒指/10_黑袖侧光上身.png"], ["15 · 月光蝴蝶结星芒戒指 / 月夜岩台氛围", "产品/15_月光蝴蝶结星芒戒指/11_月夜岩台氛围.png"], ["", ""], ["", ""], ["", ""], ["", ""], ["", ""], ["22 · 铆钉铰链巴洛克珍珠戒指 / 大理石主图", "产品/22_铆钉铰链巴洛克珍珠戒指/01_大理石主图.png"], ["22 · 铆钉铰链巴洛克珍珠戒指 / 自然光上身", "产品/22_铆钉铰链巴洛克珍珠戒指/02_自然光上身.png"], ["22 · 铆钉铰链巴洛克珍珠戒指 / 铰链微距", "产品/22_铆钉铰链巴洛克珍珠戒指/03_铰链微距.png"], ["", ""], ["22 · 铆钉铰链巴洛克珍珠戒指 / 白底结构", "产品/22_铆钉铰链巴洛克珍珠戒指/05_白底结构.png"], ["", ""], ["", ""], ["", ""], ["", ""], ["", ""], ["24 · 卷角链节八芒星戒指 / 亮银白底设计", "产品/24_卷角链节八芒星戒指/01_亮银白底设计.png"], ["11 · 哥特教堂珍珠戒指 / 酒杯佩戴", "产品/11_哥特教堂珍珠戒指/06_酒杯佩戴.png"], ["18 · 羽翼睡天使粉花戒指 / 月夜岩台氛围", "产品/18_羽翼睡天使粉花戒指/06_月夜岩台氛围.png"], ["20 · 卷角兜帽天使红滴戒指 / 花束佩戴", "产品/20_卷角兜帽天使红滴戒指/06_花束佩戴.png"], ["25 · 多层叠带骷髅星芒十字戒指 / 大理石主图", "产品/25_多层叠带骷髅星芒十字戒指/01_大理石主图.png"], ["25 · 多层叠带骷髅星芒十字戒指 / 黑甲佩戴", "产品/25_多层叠带骷髅星芒十字戒指/02_黑甲佩戴.png"], ["25 · 多层叠带骷髅星芒十字戒指 / 排石与吊扣微距", "产品/25_多层叠带骷髅星芒十字戒指/03_排石与吊扣微距.png"], ["25 · 多层叠带骷髅星芒十字戒指 / 暗岩蓝绒氛围", "产品/25_多层叠带骷髅星芒十字戒指/04_暗岩蓝绒氛围.png"], ["25 · 多层叠带骷髅星芒十字戒指 / 白底结构", "产品/25_多层叠带骷髅星芒十字戒指/05_白底结构.png"]]
+const d=document.querySelector('dialog'),boxes=[];let saved=JSON.parse(localStorage.getItem('etsy-review-v3')||'[]')
+let bin=new Set(),inBin=false;try{localStorage.removeItem('silver-bin')}catch{}
+const trashBtn=document.querySelector('#trash'),record={}
+const API=location.protocol==='file:'?'http://127.0.0.1:8765':'',confirmBtns={};let syncingGroup=''
+let toastTimer
+function toast(msg){const t=document.querySelector('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+async function groupConfirm(k){
+ if(syncingGroup)return
+ const ids=data.flatMap(([n,u],i)=>i>=2&&u&&n.startsWith(k)?[i]:[])
+ if(!ids.length){toast('本组暂无可确认的图片');return}
+ const redo=ids.filter(i=>record[i]&&record[i].b.checked).length
+ if(redo){toast('本组还有 '+redo+' 张标记为待重生成，先取消勾选再整组确认');return}
+ syncingGroup=k
+ try{
+  const r=await fetch(API+'/api/sync-group',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({group:k,skip:[...bin]})})
+  const j=await r.json()
+  if(!j.ok)throw new Error(j.error||'提交失败')
+  ids.forEach(i=>{if(record[i]){record[i].a.remove();delete record[i]}if(boxes[i])boxes[i]=null;data[i]=["",""];try{localStorage.removeItem('note-'+i)}catch{}})
+  syncingGroup=''
+  update()
+  try{const v=await(await fetch(API+'/api/html-version',{cache:'no-store'})).json();if(v&&v.mtime)pageVer=v.mtime}catch{}
+  toast('已整组确认，正在后台上传飞书')
+ }catch(e){
+  syncingGroup=''
+  toast('整组确认失败：'+e.message)
+ }
+}
+function update(){
+localStorage.setItem('silver-bin',JSON.stringify([...bin]))
+trashBtn.textContent=inBin?'返回选图':'回收站 '+bin.size
+for(const [key,r] of Object.entries(record)){
+ const gone=bin.has(+key)
+ r.a.hidden=gone!==inBin
+ r.b.disabled=gone
+ r.del.textContent=gone?'恢复':'删除'
+ r.redo.hidden=gone
+ r.redo.textContent=r.b.checked?'编辑意见':'重新生成'
+ r.note.hidden=!r.b.checked||gone
+ r.submit.hidden=r.receipt.hidden=r.note.hidden
+ r.tags.hidden=r.extra.hidden=r.note.hidden
+ r.submit.textContent='确认修改'
+ r.receipt.textContent='确认后将图片和提示词复制到剪贴板。'
+ r.paint()
+}
+for(const row of Object.values(rows)){row.hidden=!row.querySelector('article:not([hidden])');row.previousElementSibling.hidden=row.hidden;row.previousElementSibling.querySelectorAll("button").forEach(b=>b.hidden=inBin)}
+let ids=boxes.flatMap((b,i)=>b&&b.checked?[i]:[]);count.textContent='待重做 '+ids.length+' / '+(Object.keys(record).length-bin.size);document.querySelector('textarea').value=ids.map(i=>String(i+1).padStart(2,'0')+'  '+data[i][0]+' '+record[i].note.value).join('\n')||'还没有选中图片';try{localStorage.setItem('etsy-review-v3',JSON.stringify(ids))}catch{};document.querySelector('#picks').replaceChildren(...ids.map(i=>{let link=document.createElement('a');link.href='#pic'+i;link.textContent='查看 '+String(i+1).padStart(2,'0');return link}))}
+const editor=document.createElement('dialog')
+editor.id='editPhoto'
+editor.setAttribute('aria-label','修改图片')
+document.body.append(editor)
+const rows={}
+for(const k of [...new Set(data.slice(2).filter(([n,u])=>u&&n.includes(' / ')).map(([n])=>n.slice(0,2)))].sort()){
+const title=document.createElement('h2'),row=document.createElement('div')
+title.textContent=(data.find(([n])=>n.startsWith(k)&&n.includes(' / '))||[k])[0].split(' / ')[0]
+row.className='row'; rows[k]=row;{title.id='style'+k;title.style.scrollMarginTop='96px'}document.querySelector('section').append(title,row)
+}
+data.forEach(([name,url],i)=>{
+if(i<2||!url)return;let a=document.createElement('article');a.id='pic'+i;a.innerHTML='<label><small>'+String(i+1).padStart(2,'0')+'</small>'+name.split(' / ').pop().replace(/^02 · /,'')+'<input type=checkbox></label><img><p hidden>图片暂时无法读取。<a target=_blank>打开原图</a>，或从本地载入预览 <input type=file accept="image/*"></p>'
+let b=a.querySelector('input'),im=a.querySelector('img'),p=a.querySelector('p');boxes[i]=b;if(i===19&&!localStorage.getItem('goat-worn-v1')){saved=saved.filter(id=>id!==19);localStorage.setItem('goat-worn-v1','1');localStorage.removeItem('note-19')}
+b.checked=saved.includes(i);b.onchange=update
+p.querySelector('a').href=url;p.querySelector('input').onchange=e=>{if(e.target.files.length)im.src=URL.createObjectURL(e.target.files[0])}
+im.onerror=()=>{if(previews[url]&&!im.src.startsWith('data:')){im.src=previews[url];return}p.hidden=false;im.style.display='none'};im.onload=()=>{countLoaded();p.hidden=true;im.style.display='block'};im.onclick=()=>openZoom(i);const bar=document.createElement('div'),redo=document.createElement('button'),del=document.createElement('button'),note=document.createElement('textarea')
+bar.className='actions';bar.append(redo,del);a.append(bar,note)
+const submit=document.createElement('button'),receipt=document.createElement('div')
+submit.className='revision';receipt.className='receipt';receipt.setAttribute('role','status')
+a.append(submit,receipt)
+
+const tags=document.createElement('div'),extra=document.createElement('div'),saveTask=document.createElement('button')
+tags.className='tags';extra.className='extra';saveTask.textContent='另存修改任务单';extra.append(saveTask);a.insertBefore(tags,note);a.append(extra)
+const presets={'角度太统一':'与同组其他照片拉开机位差异，避免重复正面构图。','戒指换角度':'转为斜侧视角，清楚展示戒面与戒肩连接。','换背景':'更换符合本款主题和图种的背景，保持主体突出。','光线柔和些':'使用柔和侧光，控制反光并保留暗部细节。','金属更真实':'强化银饰镜面高光与凹槽局部氧化的层次。','款式不一致':'对照主图修正造型、镶嵌、比例和左右方向。','构图留白':'适当缩小主体，完整保留戒圈与吊坠。'}
+if(/佩戴|上身/.test(name))Object.assign(presets,{'佩戴错位':'戒面沿手指中轴居中，戒圈贴合指根，核对手指数量。','换手势':'参考所选上身图，更换自然手势并保留真实肤质。'})
+for(const [caption,phrase] of Object.entries(presets)){
+ const tag=document.createElement('button');tag.textContent=caption;tag.title=phrase
+ tag.onclick=()=>{note.value=note.value.includes(phrase)?note.value.replace(phrase,'').trim():[note.value.trim(),phrase].filter(Boolean).join('\n');note.dispatchEvent(new Event('input'));note.scrollTop=note.scrollHeight}
+ tags.append(tag)
+}
+function paint(){[...tags.children].forEach(t=>t.setAttribute('aria-pressed',String(note.value.includes(t.title))))}
+record[i]={a,b,redo,del,note,submit,receipt,tags,extra,paint}
+submit.onclick=async()=>{
+ const el=id=>document.getElementById(id),dlg=el('revDialog'),t=el('revText'),msg=el('revMsg')
+ const prompt=angleRule+'请修改选图页第 '+String(i+1).padStart(2,'0')+' 号图 · '+name+'\n'+(note.value.trim()||'请按同组主图重新生成此图。')+'\n保留戒指原有款式、材质和镶嵌结构，生成一张独立的 1:1 图片，备份旧图并更新网页原位置。'+(/佩戴|上身/.test(name)?wearNote():'')
+ editor.close();t.value=prompt;el('revImg').src=im.src;el('revClose').onclick=()=>dlg.close();dlg.showModal()
+ el('revWords').onclick=async()=>{try{await navigator.clipboard.writeText(prompt);msg.textContent='提示词已复制。'}catch{t.select();msg.textContent='按 Ctrl+C 复制已选提示词。'}}
+ async function copyPic(both){
+ try{
+ const encoded=url.startsWith('data:')?url.split(',')[1]:null
+ async function photoBlob(){
+ if(location.protocol==='file:'&&!window.revisionImages&&!url.startsWith('http')){
+ await (window.revisionLoad ||= new Promise((resolve,reject)=>{
+ const s=document.createElement('script');s.src='revision-images.js'
+ s.onload=resolve;s.onerror=()=>{window.revisionLoad=null;reject(Error('image cache'))};document.head.append(s)
+ }))
+ }
+ const v=window.revisionImages?.[url]
+ if(v)return new Blob([Uint8Array.from(atob(v),c=>c.charCodeAt(0))],{type:'image/png'})
+ return (await fetch(im.src)).blob()
+ }
+ const blob=encoded?new Blob([Uint8Array.from(atob(encoded),c=>c.charCodeAt(0))],{type:'image/png'}):photoBlob()
+ const formats={'image/png':blob}
+ if(both)formats['text/plain']=new Blob([prompt],{type:'text/plain'})
+ await navigator.clipboard.write([new ClipboardItem(formats)])
+ msg.textContent=both?'回到当前对话按 Ctrl+V。若只贴出一项，请在这里单独复制另一项，再发送。':'图片已复制，回到对话粘贴即可。'
+ }catch{msg.textContent='浏览器未能复制图片。可将上方图片拖到对话框，再单独复制提示词。'}
+ }
+ el('revPic').onclick=()=>copyPic(false);await copyPic(true)
+}
+saveTask.onclick=async()=>{
+ if(!b.checked||bin.has(i))return
+ const notes=note.value.trim(),id=Date.now()+'-'+Math.random().toString(36).slice(2,10)
+ const job={id,action:'revise',created:new Date().toISOString(),number:i+1,product:name,notes,reference:photoBoxesSafe(),source:url.startsWith('data:')?'gallery.html #'+(i+1):url}
+ function photoBoxesSafe(){return /佩戴|上身/.test(name)?Array.from(worn):[]}
+ const filename='etsy-revise-'+String(i+1).padStart(2,'0')+'-'+id+'.json'
+ const blob=new Blob([JSON.stringify(job,null,2)],{type:'application/json'})
+ saveTask.disabled=true
+ let state=''
+ try{
+ if(window.showSaveFilePicker){
+ const h=await window.showSaveFilePicker({suggestedName:filename,startIn:'downloads',types:[{description:'图片修改任务',accept:{'application/json':['.json']}}]})
+ const stream=await h.createWritable();await stream.write(blob);await stream.close()
+ state='任务单已保存。回到对话说「开始修改」。'
+ }else throw Error('download')
+ }catch(e){
+ if(e.name==='AbortError'){saveTask.disabled=false;return}
+ const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+ state='已请求下载。下载完成后回到对话说「开始修改」。'
+ }
+ localStorage.setItem('revision-ticket-'+i,JSON.stringify({notes,state,id}))
+ saveTask.disabled=false;update();receipt.textContent=state
+}
+note.placeholder='修改意见（可选）';note.value=localStorage.getItem('note-'+i)||''
+note.oninput=()=>{localStorage.setItem('note-'+i,note.value);update()}
+const form=document.createElement('div')
+form.innerHTML='<div class="intro"><img><div><small></small><h2>修改图片</h2></div><button class="x" aria-label="关闭">×</button></div><div class="caption">快捷修改 · 可多选</div><div class="caption">修改意见</div><div class="buttons"></div>'
+form.querySelector('small').textContent=String(i+1).padStart(2,'0')+'  /  '+name.split(' / ').pop()
+form.querySelector('.x').onclick=()=>editor.close()
+form.querySelector('.caption').after(tags)
+form.querySelector('.buttons').before(note)
+form.querySelector('.buttons').append(extra,submit)
+form.append(receipt)
+note.setAttribute('aria-label','修改意见')
+function openEditor(){
+ form.querySelector('img').src=im.src
+ useWear(data[i][0]);editor.replaceChildren(form);editor.showModal();editor.scrollTop=0
+}
+redo.onclick=()=>{if(!b.checked)b.click();openEditor()}
+del.onclick=()=>askDelete(i)
+im.src=previews[url]||url;a.style.order=[4,5,1,0,1,2,0,2,3,0,1,2,3,4,4,3,4,0,1,2,3,4,0,1,2,3,4][i]??(i+5);rows[name.slice(0,2)].append(a)})
+trashBtn.onclick=()=>{inBin=!inBin;summary.hidden=true;update()}
+document.querySelector('#copyList').onclick=async e=>{const t=document.querySelector('#summary textarea');update();t.value+=wearNote();t.select();try{await navigator.clipboard.writeText('请重新生成以下图片并更新网页：'+'\n'+t.value);e.target.textContent='已复制'}catch{e.target.textContent=document.execCommand('copy')?'已复制':'请按 Ctrl+C'}setTimeout(()=>e.target.textContent='复制重生成清单',1500)}
+const idea=document.createElement('dialog')
+idea.id='idea'
+idea.innerHTML='<button id=dismiss>关闭</button><h2>衍生新款</h2><p>可选多款，组合喜欢的设计元素。</p><div id=refs></div><label>新款数量 <input id=qty type=number min=1 max=20 value=5 required></label><details open><summary id=totalShots></summary><div id=shotList></div></details><textarea id=direction placeholder="例如，保留羊角，结合荆棘玫瑰，减少尖刺"></textarea><p>复制后发到对话中生成图片，原款保留。</p><button id=brief>复制生成指令</button><p id=resultText role=status></p><textarea id=outputText readonly hidden></textarea>'
+document.body.append(idea)
+const el=id=>idea.querySelector('#'+id)
+el('dismiss').onclick=()=>idea.close()
+const shots=["01 主图｜浅米白天然大理石，低对比石纹，斜侧展示戒面和戒圈", "02 上身图｜服饰与款式匹配，保留真实肤质，戒圈贴合手指", "03 细节图｜浅色场景，微距展示雕刻、镶嵌或连接工艺", "04 氛围图｜根据产品主题定制深色场景，保留金属暗部细节", "05 白底图｜纯白背景，完整展示戒面、戒肩与戒圈，不裁切"]
+const angleRule='同款戒指组图严禁重复机位。生成前先检查现有图片，逐张安排不同的实际拍摄角度。换背景、调光、旋转画面或放大裁切不能代替换机位。保持戒指结构、镶嵌及左右关系一致。入页前逐张比对，角度雷同就重新生成。'
+const consistency=angleRule+"以每款主图为准，五张图的造型、比例、宝石、爪位及左右方向保持一致。女款上身图先参考 D:/etsy/02_前期已确定可参考的/上身图/女，检查手指数量、戒面朝向与接触阴影。"
+el('shotList').innerHTML=shots.map(x=>'<p><b>'+x.split('｜')[0]+'</b> · '+x.split('｜')[1]+'</p>').join('')
+function shotTotal(){
+ const q=el('qty')
+ el('totalShots').textContent=q.validity.valid?q.value+' 款 × 5 张，共 '+q.value*5+' 张':'请输入 1 至 20 的整数'
+ el('outputText').hidden=true;el('resultText').textContent=''
+}
+
+const wearFiles=["人物-自然光版/1 (34).png", "人物-自然光版/1 (42).png", "人物-自然光版/ring_0079.png", "人物-新版/1 (24).png", "人物-新版/1 (34).png", "人物-新版/1 (35).png", "人物-新版/1 (42).png", "人物-新版/ring_0069.png", "人物-新版/ring_0079.png", "人物-新版/ring_0130.png", "人物-新版/ring_0132.png", "人物-新版/ring_0372.png", "人物-新版/ring_0847.png", "人物-新版/ring_1007.png", "人物/1 (24).jpg", "人物/1 (34).jpg", "人物/1 (35).jpg", "人物/1 (42).jpg", "人物/ring_0069.jpg", "人物/ring_0079.jpg", "人物/ring_0130.jpg", "人物/ring_0132.jpg", "人物/ring_0372.jpg", "人物/ring_0847.jpg", "人物/ring_1007.jpg", "1 (1).jpg", "1 (11).jpg", "1 (12).jpg", "1 (13).jpg", "1 (14).jpg", "1 (16).jpg", "1 (18).jpg", "1 (20).jpg", "1 (22).jpg", "1 (23).jpg", "1 (25).jpg", "1 (26).jpg", "1 (29).jpg", "1 (33).jpg", "1 (36).jpg", "1 (41).jpg", "1 (45).jpg", "1 (46).jpg", "1 (47).jpg", "1 (48).jpg", "1 (5).jpg", "1 (51).jpg", "1 (52).jpg", "1 (54).jpg", "1 (58).jpg", "1 (6).jpg", "1 (61).jpg", "1 (8).jpg", "7c814164-088b-4f6a-8450-7e3d023f4c12.png", "98bdff56-c78c-4cab-9296-767499fcbb9d.png", "ring_0001.jpg", "ring_0004.jpg", "ring_0011.jpg", "ring_0021.jpg", "ring_0026.jpg", "ring_0028.jpg", "ring_0030.jpg", "ring_0031.jpg", "ring_0035.jpg", "ring_0036.jpg", "ring_0038.jpg", "ring_0039.jpg", "ring_0041.jpg", "ring_0044.jpg", "ring_0045.jpg", "ring_0047.jpg", "ring_0051.jpg", "ring_0052.jpg", "ring_0056.jpg", "ring_0059.jpg", "ring_0063.jpg", "ring_0066.jpg", "ring_0070.jpg", "ring_0080.jpg", "ring_0083.jpg", "ring_0085.jpg", "ring_0086.jpg", "ring_0091.jpg", "ring_0092.jpg", "ring_0093.jpg", "ring_0099.jpg", "ring_0101.jpg", "ring_0103.jpg", "ring_0108.jpg", "ring_0115.jpg", "ring_0117.jpg", "ring_0119.jpg", "ring_0120.jpg", "ring_0121.jpg", "ring_0125.jpg", "ring_0134.jpg", "ring_0136.jpg", "ring_0141.jpg", "ring_0143.jpg", "ring_0146.jpg", "ring_0148.jpg", "ring_0150.jpg", "ring_0151.jpg", "ring_0159.jpg", "ring_0160.jpg", "ring_0161.jpg", "ring_0162.jpg", "ring_0163.jpg", "ring_0165.jpg", "ring_0166.jpg", "ring_0167.jpg", "ring_0174.jpg", "ring_0176.jpg", "ring_0186.jpg", "ring_0192.jpg", "ring_0194.jpg", "ring_0195.jpg", "ring_0196.jpg", "ring_0198.jpg", "ring_0199.jpg", "ring_0202.jpg", "ring_0203.jpg", "ring_0204.jpg", "ring_0205.jpg", "ring_0209.jpg", "ring_0211.jpg", "ring_0213.jpg", "ring_0214.jpg", "ring_0216.jpg", "ring_0219.jpg", "ring_0226.jpg", "ring_0239.jpg", "ring_0240.jpg", "ring_0242.jpg", "ring_0243.jpg", "ring_0244.jpg", "ring_0245.jpg", "ring_0249.jpg", "ring_0253.jpg", "ring_0255.jpg", "ring_0256.jpg", "ring_0276.jpg", "ring_0277.jpg", "ring_0279.jpg", "ring_0280.jpg", "ring_0281.jpg", "ring_0282.jpg", "ring_0283.jpg", "ring_0284.jpg", "ring_0285.jpg", "ring_0286.jpg", "ring_0287.jpg", "ring_0288.jpg", "ring_0293.jpg", "ring_0294.jpg", "ring_0300.jpg", "ring_0301.jpg", "ring_0302.jpg", "ring_0309.jpg", "ring_0310.jpg", "ring_0311.jpg", "ring_0312.jpg", "ring_0315.jpg", "ring_0317.jpg", "ring_0318.jpg", "ring_0320.jpg", "ring_0323.jpg", "ring_0324.jpg", "ring_0325.jpg", "ring_0326.jpg", "ring_0328.jpg", "ring_0334.jpg", "ring_0339.jpg", "ring_0344.jpg", "ring_0347.jpg", "ring_0357.jpg", "ring_0359.jpg", "ring_0360.jpg", "ring_0363.jpg", "ring_0367.jpg", "ring_0375.jpg", "ring_0377.jpg", "ring_0379.jpg", "ring_0385.jpg", "ring_0387.jpg", "ring_0388.jpg", "ring_0391.jpg", "ring_0392.jpg", "ring_0410.jpg", "ring_0411.jpg", "ring_0412.jpg", "ring_0413.jpg", "ring_0417.jpg", "ring_0428.jpg", "ring_0437.jpg", "ring_0438.jpg", "ring_0439.jpg", "ring_0442.jpg", "ring_0445.jpg", "ring_0446.jpg", "ring_0450.jpg", "ring_0454.jpg", "ring_0456.jpg", "ring_0461.jpg", "ring_0467.jpg", "ring_0471.jpg", "ring_0472.jpg", "ring_0475.jpg", "ring_0488.jpg", "ring_0490.jpg", "ring_0492.jpg", "ring_0493.jpg", "ring_0494.jpg", "ring_0497.jpg", "ring_0498.jpg", "ring_0501.jpg", "ring_0502.jpg", "ring_0503.jpg", "ring_0504.jpg", "ring_0506.jpg", "ring_0509.jpg", "ring_0512.jpg", "ring_0518.jpg", "ring_0520.jpg", "ring_0521.jpg", "ring_0523.jpg", "ring_0526.jpg", "ring_0527.jpg", "ring_0529.jpg", "ring_0537.jpg", "ring_0547.jpg", "ring_0562.jpg", "ring_0563.jpg", "ring_0565.jpg", "ring_0573.jpg", "ring_0575.jpg", "ring_0578.jpg", "ring_0591.jpg", "ring_0594.jpg", "ring_0600.jpg", "ring_0606.jpg", "ring_0607.jpg", "ring_0608.jpg", "ring_0610.jpg", "ring_0613.jpg", "ring_0617.jpg", "ring_0618.jpg", "ring_0619.jpg", "ring_0630.jpg", "ring_0632.jpg", "ring_0633.jpg", "ring_0646.jpg", "ring_0649.jpg", "ring_0651.jpg", "ring_0652.jpg", "ring_0654.jpg", "ring_0660.jpg", "ring_0661.jpg", "ring_0662.jpg", "ring_0679.jpg", "ring_0680.jpg", "ring_0684.jpg", "ring_0685.jpg", "ring_0687.jpg", "ring_0688.jpg", "ring_0689.jpg", "ring_0691.jpg", "ring_0693.jpg", "ring_0698.jpg", "ring_0709.jpg", "ring_0719.jpg", "ring_0724.jpg", "ring_0725.jpg", "ring_0727.jpg", "ring_0728.jpg", "ring_0729.jpg", "ring_0732.jpg", "ring_0737.jpg", "ring_0739.jpg", "ring_0741.jpg", "ring_0743.jpg", "ring_0745.jpg", "ring_0749.jpg", "ring_0754.jpg", "ring_0759.jpg", "ring_0766.jpg", "ring_0767.jpg", "ring_0768.jpg", "ring_0775.jpg", "ring_0777.jpg", "ring_0779.jpg", "ring_0795.jpg", "ring_0803.jpg", "ring_0817.jpg", "ring_0820.jpg", "ring_0827.jpg", "ring_0829.jpg", "ring_0837.jpg", "ring_0839.jpg", "ring_0842.jpg", "ring_0845.jpg", "ring_0846.jpg", "ring_0849.jpg", "ring_0850.jpg", "ring_0855.jpg", "ring_0865.jpg", "ring_0875.jpg", "ring_0881.jpg", "ring_0883.jpg", "ring_0886.jpg", "ring_0889.jpg", "ring_0893.jpg", "ring_0895.jpg", "ring_0900.jpg", "ring_0902.jpg", "ring_0914.jpg", "ring_0916.jpg", "ring_0921.jpg", "ring_0922.jpg", "ring_0923.jpg", "ring_0924.jpg", "ring_0925.jpg", "ring_0926.jpg", "ring_0929.jpg", "ring_0930.jpg", "ring_0932.jpg", "ring_0933.jpg", "ring_0935.jpg", "ring_0938.jpg", "ring_0939.jpg", "ring_0946.jpg", "ring_0948.jpg", "ring_0959.jpg", "ring_0961.jpg", "ring_0963.jpg", "ring_0966.jpg", "ring_0969.jpg", "ring_0973.jpg", "ring_0975.jpg", "ring_0978.jpg", "ring_0979.jpg", "ring_0980.jpg", "ring_0989.jpg", "ring_0990.jpg", "ring_0991.jpg", "ring_0992.jpg", "ring_0997.jpg", "ring_1003.jpg", "ring_1004.jpg", "ring_1005.jpg", "ring_1006.jpg", "ring_1008.jpg", "ring_1009.jpg", "ring_1010.jpg", "ring_1014.jpg", "ring_1019.jpg", "ring_1023.jpg", "ring_1024.jpg", "ring_1034.jpg", "ring_1043.jpg", "ring_1045.jpg", "ring_1046.jpg"],wearBase='D:/etsy/02_前期已确定可参考的/上身图/女/'
+let wearKey='wear-default-v2'
+const worn=new Set()
+function useWear(key){
+ wearKey='wear-product-v2-'+key.slice(0,2)
+ worn.clear()
+ for(const f of JSON.parse(localStorage.getItem(wearKey)||'[]'))if(wearFiles.includes(f))worn.add(f)
+ syncWear();drawPhotoRefs()
+}
+const picker=document.createElement('dialog')
+picker.id='wearPicker'
+picker.innerHTML='<div class="wearNav"><b>女款上身参考</b><button id=wearDone>完成</button></div><small>上身图 / 女 · 点击图片多选，自动保存</small><div id=wearTabs></div><div id=wearGrid></div>'
+document.body.append(picker)
+const by=id=>document.getElementById(id)
+const delDlg=document.createElement('dialog')
+delDlg.id='delDlg'
+delDlg.innerHTML='<h2>删除图片</h2><p id=delText></p><p>会同时删除本地图片文件，不可恢复。</p><div class=delBtns><button id=delCancel>取消</button><button id=delOk>确认删除</button></div>'
+document.body.append(delDlg)
+let delAt=-1
+function askDelete(i){delAt=i;by('delText').textContent='确定删除「'+data[i][0].split(' / ').pop()+'」（图'+String(i+1).padStart(2,'0')+'）？';delDlg.showModal()}
+by('delCancel').onclick=()=>delDlg.close()
+by('delOk').onclick=async()=>{
+ const i=delAt;delDlg.close();if(i<0||!data[i])return
+ try{
+  const r=await fetch(API+'/api/delete-image',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:data[i][1]})})
+  const j=await r.json()
+  if(!j.ok)throw new Error(j.error||'删除失败')
+  localStorage.removeItem('note-'+i)
+  localStorage.setItem('etsy-review-v3',JSON.stringify(JSON.parse(localStorage.getItem('etsy-review-v3')||'[]').filter(x=>x!==i)))
+  if(bin.has(i)){bin.delete(i);localStorage.setItem('silver-bin',JSON.stringify([...bin]))}
+  data[i]=["",""]
+  if(record[i]){record[i].a.remove();delete record[i]}
+  if(boxes[i])boxes[i]=null
+  update()
+  try{const v=await(await fetch(API+'/api/html-version',{cache:'no-store'})).json();if(v&&v.mtime)pageVer=v.mtime}catch{}
+  toast('已删除并从页面移除')
+ }catch(e){toast('删除失败：'+e.message)}
+}
+const entry=document.createElement('button')
+by('shotList').children[1].replaceChildren(entry)
+const quick=document.createElement('button')
+by('newStyle').before(quick)
+let filter='全部'
+function syncWear(){
+ entry.textContent='02 上身图 · 选择参考图（已选 '+worn.size+'）'
+ quick.textContent='上身图参考 · '+worn.size
+ by('wearDone').textContent='完成（'+worn.size+'）'
+ const pc=by('photoRefCount');if(pc)pc.textContent=worn.size
+ localStorage.setItem(wearKey,JSON.stringify([...worn]))
+ shotTotal()
+}
+function drawWear(){
+ const grid=by('wearGrid');grid.replaceChildren()
+ for(const b of by('wearTabs').children)b.classList.toggle('on',b.textContent===filter)
+ for(const file of wearFiles){
+ const folder=file.includes('/')?file.split('/')[0]:'根目录'
+ if(filter!=='全部'&&(filter==='已选'?!worn.has(file):folder!==filter))continue
+ const card=document.createElement('button'),im=new Image()
+ im.loading='lazy';im.src='../'+encodeURI(wearBase.slice(8)+file).replaceAll('#','%23').replaceAll('?','%3F')
+ im.alt=file;card.title=file;im.onerror=()=>{card.hidden=true;worn.delete(file);syncWear()};card.classList.toggle('on',worn.has(file))
+ card.append(im,file.split('/').pop())
+ card.onclick=()=>{if(worn.has(file))worn.delete(file);else worn.add(file);card.classList.toggle('on',worn.has(file));syncWear();if(filter==='已选')card.remove()}
+ grid.append(card)
+ }
+ if(!grid.children.length)grid.textContent='还没选参考图，点击「全部」浏览。'
+}
+for(const name of ['全部','人物-自然光版','人物-新版','人物','根目录','已选']){
+ const b=document.createElement('button');b.textContent=name;b.onclick=()=>{filter=name;drawWear();picker.scrollTop=0};by('wearTabs').append(b)
+}
+quick.onclick=entry.onclick=()=>{filter='全部';drawWear();picker.showModal();picker.scrollTop=0}
+by('wearDone').onclick=()=>picker.close()
+function wearNote(){return '\n所有上身图必须先打开 D:/etsy/02_前期已确定可参考的/上身图/女 内的实图，仅参考姿势、服饰和光线，戒指以该款主图为准。'+(worn.size?'\n上身图指定参考（仅参考姿势、服饰和光线，保留产品本身）：\n'+[...worn].map(f=>wearBase+f).join('\n'):'')}
+syncWear()
+
+idea.addEventListener('input',shotTotal)
+
+const addPhoto=document.createElement('dialog')
+addPhoto.id='addPhoto'
+addPhoto.innerHTML='<button id="closePhoto" style="float:right">关闭</button><h2>新增图片</h2><strong id="photoName"></strong><p>保留当前款式，每类新增一张，机位不得重复。确认后下载任务单，不会提交飞书。</p><div id="photoKinds"></div><div id="photoRefs" hidden><div class="refHead"><b>上身图参考</b><small>D:/etsy/02_前期已确定可参考的/上身图/女 · 点选参考图（已选 <span id="photoRefCount">0</span>）</small></div><div id="photoRefGrid"></div></div><button id="pickPose"></button><p><textarea id="photoNotes" placeholder="补充构图、光线或拍摄角度（可选）"></textarea></p><button id="photoCopy"></button><button id="photoPrompt">复制提示词</button><p id="photoStatus" role="status"></p><textarea hidden readonly id="photoOutput"></textarea>'
+document.body.append(addPhoto)
+let activeProduct=''
+const photoBoxes=shots.map((shot,i)=>{
+ const line=document.createElement('label'),box=document.createElement('input')
+ box.type='checkbox';line.append(box,shot);by('photoKinds').append(line);return box
+})
+function drawPhotoRefs(){
+ const grid=by('photoRefGrid');grid.replaceChildren()
+ for(const file of wearFiles){
+  const card=document.createElement('button'),im=new Image()
+  im.loading='lazy';im.src='../'+encodeURI(wearBase.slice(8)+file).replaceAll('#','%23').replaceAll('?','%3F')
+  im.alt=file;card.title=file;im.onerror=()=>{card.hidden=true;worn.delete(file);syncWear()};card.classList.toggle('on',worn.has(file))
+  card.append(im)
+  card.onclick=()=>{if(worn.has(file))worn.delete(file);else worn.add(file);card.classList.toggle('on',worn.has(file));syncWear()}
+  grid.append(card)
+ }
+}
+drawPhotoRefs()
+function refreshPhoto(){
+ const n=photoBoxes.filter(b=>b.checked).length
+ by('photoCopy').textContent='确认 · '+n+' 张'
+ by('photoCopy').disabled=!n
+ by('photoPrompt').disabled=!n
+ by('pickPose').textContent='选择上身图参考（已选 '+worn.size+'）'
+ by('photoRefs').hidden=!photoBoxes[1].checked
+ by('photoRefCount').textContent=worn.size
+ by('photoOutput').hidden=true;by('photoStatus').textContent=''
+}
+function openPhoto(k){
+ const ids=data.flatMap(([name,url],i)=>i>=2&&url&&name.startsWith(k)&&!bin.has(i)?[i]:[])
+ if(!ids.length)return
+ useWear(data[ids[0]][0]);activeProduct=data[ids[0]][0].split(' / ')[0]+'（参考图 '+ids.map(i=>String(i+1).padStart(2,'0')).join('、')+'）'
+ by('photoName').textContent=activeProduct
+ photoBoxes.forEach(b=>b.checked=false)
+ by('photoNotes').value=''
+ refreshPhoto();addPhoto.showModal();addPhoto.scrollTop=0
+}
+addPhoto.oninput=refreshPhoto
+by('closePhoto').onclick=()=>addPhoto.close()
+by('pickPose').onclick=()=>{photoBoxes[1].checked=true;refreshPhoto();entry.click()}
+picker.addEventListener('close',()=>{if(addPhoto.open){drawPhotoRefs();refreshPhoto()}})
+function photoPromptText(chosen){
+ return angleRule+'请为选图页现有款式 '+activeProduct+' 新增 '+chosen.length+' 张独立的 1:1 图片，每类一张，不拼图。保持原戒指的轮廓、材质、比例、宝石、镶嵌、雕刻及左右方向完全一致，仅调整拍摄方式。\n'+chosen.join('\n')+(photoBoxes[1].checked?'\n女款佩戴参考 D:/etsy/02_前期已确定可参考的/上身图/女，检查手指数量、戒面朝向和戒圈贴合。'+wearNote():'')+'\n'+by('photoNotes').value.trim()+'\n保留全部原图，将新增图片追加到该款所在行，同步更新选图网页。'
+}
+by('photoPrompt').onclick=async()=>{
+ const chosen=shots.filter((_,i)=>photoBoxes[i].checked)
+ if(!chosen.length)return
+ const text=photoPromptText(chosen)
+ let ok=false
+ try{await navigator.clipboard.writeText(text);ok=true}catch{
+  const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select()
+  try{ok=document.execCommand('copy')}catch{}ta.remove()
+ }
+ by('photoStatus').textContent=ok?'提示词已复制，可直接粘贴到对话中。':'复制失败，请手动选择复制。'
+}
+by('photoCopy').onclick=async()=>{
+ const chosen=shots.filter((_,i)=>photoBoxes[i].checked)
+ const out=by('photoOutput')
+ if(!chosen.length)return
+ const prompt=photoPromptText(chosen)
+ const id=Date.now()+'-'+Math.random().toString(36).slice(2,8)
+ const job={id,created:new Date().toISOString(),product:activeProduct,shots:chosen,notes:by('photoNotes').value.trim(),references:photoBoxes[1].checked?[...worn]:[],request:prompt}
+ const file='etsy-photo-'+id+'.json'
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(job,null,2)],{type:'application/json'}))
+ link.download=file;document.body.append(link);link.click();link.remove()
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+ by('photoCopy').disabled=true
+ by('photoCopy').textContent='已确认 · '+chosen.length+' 张'
+ by('photoStatus').textContent='已请求下载任务单。下载完成后，在对话里说「处理已确认任务」。如未下载，可发下方任务单或截图。'
+ out.value=JSON.stringify(job,null,2);out.hidden=true
+ const fallback=document.createElement('button');fallback.textContent='查看任务单';fallback.onclick=()=>out.hidden=!out.hidden;by('photoStatus').append(fallback)
+ try{localStorage.setItem('etsy-photo-last',out.value)}catch{}
+}
+
+function startIdea(k){
+ shotTotal()
+ el('refs').replaceChildren()
+ for(const key of Object.keys(rows)){
+ const idx=data.findIndex(([n,u],i)=>i>=2&&u&&n.startsWith(key)&&!bin.has(i)&&n.includes('亚麻主图'))
+ const j=idx<0?data.findIndex(([n,u],i)=>i>=2&&u&&n.startsWith(key)&&!bin.has(i)):idx
+ if(j<0)continue
+ const label=document.createElement('label'),box=document.createElement('input'),img=document.createElement('img')
+ box.type='checkbox';box.checked=!k||key===k;box.value=data[j][0].split(' / ')[0]+'（图'+String(j+1).padStart(2,'0')+'）'
+ img.src=previews[data[j][1]]||data[j][1];label.append(box,img,box.value);el('refs').append(label)
+ }
+ el('resultText').textContent='';el('outputText').hidden=true;idea.showModal()
+}
+document.querySelector('#newStyle').onclick=()=>startIdea()
+for(const [k,row] of Object.entries(rows)){
+ const btn=document.createElement('button');btn.textContent='＋ 新增图片';btn.onclick=()=>openPhoto(k);row.previousElementSibling.append(btn)
+ const ok=document.createElement('button');ok.textContent='整组确认';ok.title='上传本组全部图片到飞书，并从本页移除';ok.onclick=()=>groupConfirm(k);row.previousElementSibling.append(ok);confirmBtns[k]=ok
+}
+el('brief').onclick=async()=>{
+ const refs=[...el('refs').querySelectorAll(':checked')].map(x=>x.value)
+ if(!refs.length){el('resultText').textContent='请至少选一款';return}
+ if(!el('qty').reportValidity())return
+ const t=el('outputText')
+ t.value='请参考选图页的'+refs.join('、')+'，衍生'+el('qty').value+'款原创戒指。'+(el('direction').value.trim()||'拉开轮廓、戒肩与镶嵌结构的差异。')+' 采用厚实 S925 银、深浮雕、局部氧化和镜面抛光，符合真实佩戴结构。每款按以下顺序分别生成 5 张独立的 1:1 图片，共 '+el('qty').value*5+' 张，不拼图。\n'+shots.join('\n')+'\n' +consistency+wearNote()+'保留旧款，按款分行、按 01 至 05 顺序新增到选图网页。'
+ t.hidden=false;t.select()
+ let ok=false
+ try{await navigator.clipboard.writeText(t.value);ok=true}catch{ok=document.execCommand('copy')}
+ el('resultText').textContent=ok?'已复制，粘贴到对话中即可。':'请按 Ctrl+C 复制下方指令。'
+}
+d.onclick=e=>{if(e.target.closest&&e.target.closest('.zoomBtn'))return;d.close()};show.onclick=()=>{summary.hidden=!summary.hidden;window.scrollTo(0,0)};update()
+document.addEventListener('pointerdown',e=>{
+ const t=e.target
+ if(!t||t.tagName!=='DIALOG'||!t.open)return
+ const r=t.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)t.close()
+})
+let pageVer=Math.floor(Date.parse(document.lastModified)/1000)
+setInterval(async()=>{
+ if(document.hidden||document.querySelector('dialog[open]')||/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||''))return
+ try{
+  const j=await (await fetch(API+'/api/html-version',{cache:'no-store'})).json()
+  if(j&&j.mtime&&j.mtime!==pageVer)location.reload()
+ }catch{}
+},3000)
+
+let zoomList=[],zoomPos=0
+function openZoom(i){
+ const nm=(data[i]&&data[i][0])||''
+ const row=rows[nm.slice(0,2)]
+ let list=[]
+ if(row)list=[...row.querySelectorAll('article')].filter(a=>!a.hidden).map(a=>+a.id.slice(3))
+ if(!list.includes(i))list=[i]
+ list.sort((a,b)=>((parseFloat(record[a]&&record[a].a.style.order)||0)-(parseFloat(record[b]&&record[b].a.style.order)||0))||a-b)
+ zoomList=list
+ showZoom(zoomList.indexOf(i))
+ d.showModal()
+}
+function showZoom(p){
+ if(!zoomList.length)return
+ zoomPos=((p%zoomList.length)+zoomList.length)%zoomList.length
+ const i=zoomList[zoomPos]
+ const src=document.querySelector('#pic'+i+' img')
+ if(src)d.querySelector('img').src=src.src
+ const idx=document.querySelector('#zoomIdx');if(idx)idx.textContent=(zoomPos+1)+' / '+zoomList.length
+ const pv=document.querySelector('#zoomPrev'),nx=document.querySelector('#zoomNext')
+ if(pv)pv.disabled=zoomList.length<2
+ if(nx)nx.disabled=zoomList.length<2
+}
+document.querySelector('#zoomPrev').onclick=e=>{e.stopPropagation();showZoom(zoomPos-1)}
+document.querySelector('#zoomNext').onclick=e=>{e.stopPropagation();showZoom(zoomPos+1)}
+document.addEventListener('keydown',e=>{if(!d.open)return;if(e.key==='ArrowLeft'){showZoom(zoomPos-1);e.preventDefault()}else if(e.key==='ArrowRight'){showZoom(zoomPos+1);e.preventDefault()}})
+</script>
