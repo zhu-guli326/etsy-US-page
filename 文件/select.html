@@ -213,6 +213,20 @@ dialog img{max-height:90vh;object-fit:contain;cursor:zoom-out}
 #photoRefGrid button{padding:0;background:#fff;border-radius:10px;overflow:hidden;border:2px solid transparent}
 #photoRefGrid button.on{border-color:var(--accent)}
 #photoRefGrid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;pointer-events:none}
+#photoRefGrid button,#wearGrid button{position:relative}
+.refZoomBtn{position:absolute;top:5px;right:5px;width:26px;height:26px;border-radius:50%;background:#1c1510b8;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;cursor:zoom-in;z-index:2;opacity:.86;user-select:none}
+.refZoomBtn:hover{background:#1c1510;opacity:1}
+#wearGrid .refZoomBtn{top:11px;right:11px}
+#refZoomDlg{max-width:94vw;max-height:92vh;padding:0;border:0;background:transparent;overflow:visible;color:#fff}
+#refZoomDlg::backdrop{background:#140f0be0;backdrop-filter:blur(3px)}
+#refZoomDlg img{display:block;width:auto;max-width:90vw;max-height:84vh;object-fit:contain;border-radius:10px;background:#111;box-shadow:0 24px 80px #000a;cursor:zoom-out}
+#refZoomCap{position:fixed;top:16px;left:50%;transform:translateX(-50%);max-width:88vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;background:#00000080;padding:6px 14px;border-radius:999px;text-align:center}
+#refZoomClose{position:fixed;top:12px;right:18px;width:42px;height:42px;border-radius:50%;border:none;background:#ffffff2b;color:#fff;font-size:22px;line-height:1;padding:0;cursor:pointer}
+#refZoomClose:hover{background:#ffffff48}
+.refZoomNav{position:fixed;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:none;background:#ffffff26;color:#fff;font-size:30px;line-height:1;padding:0 0 4px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.refZoomNav:hover{background:#ffffff42}
+.refZoomNav:disabled{opacity:.22;cursor:default}
+#refZoomPrev{left:2vw}#refZoomNext{right:2vw}
 #delDlg{width:min(390px,86vw);padding:24px;border-radius:20px;color:var(--ink);background:var(--panel)}
 #delDlg h2{margin:0 0 8px;font-family:var(--serif);border:none;padding:0;font-size:22px;display:block}
 #delDlg p{margin:8px 0;line-height:1.6;font-size:13.5px;color:var(--muted)}
@@ -861,9 +875,26 @@ function useWear(key){
 }
 const picker=document.createElement('dialog')
 picker.id='wearPicker'
-picker.innerHTML='<div class="wearNav"><b id=wearTitle>女款上身参考</b><button id=wearDone>完成</button></div><small id=wearHint>上身图 / 女 · 点击图片多选，自动保存</small><div id="wearSources"></div><div id=wearTabs></div><div id=wearGrid></div>'
+picker.innerHTML='<div class="wearNav"><b id=wearTitle>女款上身参考</b><button id=wearDone>完成</button></div><small id=wearHint>上身图 / 女 · 点击图片多选，点右上角 ⤢ 或双击可放大预览，自动保存</small><div id="wearSources"></div><div id=wearTabs></div><div id=wearGrid></div>'
 document.body.append(picker)
 const by=id=>document.getElementById(id)
+const refZoom=document.createElement('dialog')
+refZoom.id='refZoomDlg'
+refZoom.setAttribute('aria-label','放大预览')
+refZoom.innerHTML='<img id="refZoomImg" alt=""><div id="refZoomCap"></div><button id="refZoomClose" aria-label="关闭">×</button><button class="refZoomNav" id="refZoomPrev" aria-label="上一张">‹</button><button class="refZoomNav" id="refZoomNext" aria-label="下一张">›</button>'
+document.body.append(refZoom)
+let refZoomList=[],refZoomAt=0
+function wearFileUrl(file){return '../'+encodeURI(wearBase.slice(8)+file).replaceAll('#','%23').replaceAll('?','%3F')}
+function filteredWear(src,filt,selected){return wearFiles.filter(file=>{const parts=file.split('/');if(parts[0]!==src)return false;const rest=parts.slice(1).join('/');const folder=rest.includes('/')?rest.split('/')[0]:'根目录';return filt==='全部'||(filt==='已选'?selected.has(file):folder===filt)})}
+function paintRefZoom(){if(!refZoomList.length)return;const file=refZoomList[refZoomAt];by('refZoomImg').src=wearFileUrl(file);by('refZoomCap').textContent=(refZoomAt+1)+' / '+refZoomList.length+' · '+file;by('refZoomPrev').disabled=by('refZoomNext').disabled=refZoomList.length<2}
+function openRefZoom(list,file){refZoomList=list.slice();refZoomAt=Math.max(0,refZoomList.indexOf(file));if(!refZoomList.length)return;paintRefZoom();if(!refZoom.open)refZoom.showModal()}
+function stepRefZoom(d){if(refZoomList.length<2)return;refZoomAt=(refZoomAt+d+refZoomList.length)%refZoomList.length;paintRefZoom()}
+by('refZoomPrev').onclick=e=>{e.stopPropagation();stepRefZoom(-1)}
+by('refZoomNext').onclick=e=>{e.stopPropagation();stepRefZoom(1)}
+by('refZoomClose').onclick=()=>refZoom.close()
+refZoom.addEventListener('click',e=>{if(e.target===refZoom||e.target.id==='refZoomImg')refZoom.close()})
+document.addEventListener('keydown',e=>{if(!refZoom.open)return;if(e.key==='ArrowLeft'){stepRefZoom(-1);e.preventDefault()}if(e.key==='ArrowRight'){stepRefZoom(1);e.preventDefault()}})
+function addRefZoomBtn(card,file,listFn){const zb=document.createElement('span');zb.className='refZoomBtn';zb.textContent='⤢';zb.title='放大预览';zb.setAttribute('role','button');zb.setAttribute('aria-label','放大预览');zb.onclick=e=>{e.preventDefault();e.stopPropagation();openRefZoom(listFn(),file)};card.append(zb)}
 const delDlg=document.createElement('dialog')
 delDlg.id='delDlg'
 delDlg.innerHTML='<h2>删除图片</h2><p id=delText></p><p>会同时删除本地图片文件，不可恢复。</p><div class=delBtns><button id=delCancel>取消</button><button id=delOk>确认删除</button></div>'
@@ -898,7 +929,7 @@ const WEAR_ORDER=['暗黑哥特','暖调复古','冷调极简','优雅仙气','�
 function wearCats(src){const set=new Set();for(const f of wearFiles){const p=f.split('/');if(p[0]!==src)continue;set.add(p.length>2?p[1]:'根目录')}return [...set].sort((a,b)=>{const ia=WEAR_ORDER.indexOf(a),ib=WEAR_ORDER.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)||a.localeCompare(b)})}
 function wearTabList(src){const cats=wearCats(src);return ['全部',...(cats.length===1&&cats[0]==='根目录'?[]:cats),'已选']}
 function renderWearSources(){const box=by('wearSources');if(!box)return;box.replaceChildren();for(const src of ['女','男','男女同框']){const b=document.createElement('button');b.textContent=WEAR_SRC_LABEL[src];if(src===wearSource)b.classList.add('on');b.onclick=()=>{wearSource=src;filter='全部';renderWearTabs();drawWear();const g=by('wearGrid');if(g)g.scrollTop=0};box.append(b)}}
-function renderWearTabs(){const tabs=by('wearTabs');if(!tabs)return;tabs.replaceChildren();for(const name of wearTabList(wearSource)){const b=document.createElement('button');b.textContent=name;if(name===filter)b.classList.add('on');b.onclick=()=>{filter=name;drawWear();const g=by('wearGrid');if(g)g.scrollTop=0};tabs.append(b)}const wt=by('wearTitle'),wh=by('wearHint'),lb=WEAR_SRC_LABEL[wearSource]||wearSource;if(wt)wt.textContent=lb+'上身参考';if(wh)wh.textContent='上身图 / '+wearSource+' · 点击图片多选，自动保存';renderWearSources()}
+function renderWearTabs(){const tabs=by('wearTabs');if(!tabs)return;tabs.replaceChildren();for(const name of wearTabList(wearSource)){const b=document.createElement('button');b.textContent=name;if(name===filter)b.classList.add('on');b.onclick=()=>{filter=name;drawWear();const g=by('wearGrid');if(g)g.scrollTop=0};tabs.append(b)}const wt=by('wearTitle'),wh=by('wearHint'),lb=WEAR_SRC_LABEL[wearSource]||wearSource;if(wt)wt.textContent=lb+'上身参考';if(wh)wh.textContent='上身图 / '+wearSource+' · 点击图片多选，点右上角 ⤢ 或双击可放大预览，自动保存';renderWearSources()}
 function syncWear(){
  entry.textContent='02 上身图 · 选择参考图（已选 '+worn.size+'）'
  quick.textContent='上身图参考 · '+worn.size
@@ -910,16 +941,15 @@ function syncWear(){
 function drawWear(){
  const grid=by('wearGrid');grid.replaceChildren()
  for(const b of by('wearTabs').children)b.classList.toggle('on',b.textContent===filter)
- for(const file of wearFiles){
+ const list=filteredWear(wearSource,filter,worn)
+ for(const file of list){
  const parts=file.split('/')
- if(parts[0]!==wearSource)continue
- const rest=parts.slice(1).join('/')
- const folder=rest.includes('/')?rest.split('/')[0]:'根目录'
- if(filter!=='全部'&&(filter==='已选'?!worn.has(file):folder!==filter))continue
  const card=document.createElement('button'),im=new Image()
- im.loading='lazy';im.src='../'+encodeURI(wearBase.slice(8)+file).replaceAll('#','%23').replaceAll('?','%3F')
+ im.loading='lazy';im.src=wearFileUrl(file)
  im.alt=file;card.title=file;im.onerror=()=>{card.hidden=true;worn.delete(file);syncWear()};card.classList.toggle('on',worn.has(file))
  card.append(im,parts[parts.length-1])
+ addRefZoomBtn(card,file,()=>filteredWear(wearSource,filter,worn))
+ card.ondblclick=()=>openRefZoom(filteredWear(wearSource,filter,worn),file)
  card.onclick=()=>{if(worn.has(file))worn.delete(file);else worn.add(file);card.classList.toggle('on',worn.has(file));syncWear();if(filter==='已选')card.remove()}
  grid.append(card)
  }
@@ -935,7 +965,7 @@ idea.addEventListener('input',()=>{shotTotal();paintIdeaTags()})
 
 const addPhoto=document.createElement('dialog')
 addPhoto.id='addPhoto'
-addPhoto.innerHTML='<button id="closePhoto" style="float:right">关闭</button><h2>新增图片</h2><strong id="photoName"></strong><p>保留当前款式，每类新增一张，机位不得重复。确认后会复制提示词并下载任务单，不会提交飞书。</p><div id="photoKinds"></div><div id="photoRefs" hidden><div class="refHead"><b>上身图参考</b><small>D:/etsy/02_前期已确定可参考的/上身图 · 可切换女款/男款/情侣与风格标签 · 点选参考图（已选 <span id="photoRefCount">0</span>）</small></div><div id="photoRefSources"></div><div id="photoRefTabs"></div><div id="photoRefGrid"></div></div><p><textarea id="photoNotes" placeholder="补充构图、光线或拍摄角度（可选）"></textarea></p><button id="photoCopy"></button><p id="photoStatus" role="status"></p><textarea hidden readonly id="photoOutput"></textarea>'
+addPhoto.innerHTML='<button id="closePhoto" style="float:right">关闭</button><h2>新增图片</h2><strong id="photoName"></strong><p>保留当前款式，每类新增一张，机位不得重复。确认后会复制提示词并下载任务单，不会提交飞书。</p><div id="photoKinds"></div><div id="photoRefs" hidden><div class="refHead"><b>上身图参考</b><small>D:/etsy/02_前期已确定可参考的/上身图 · 可切换女款/男款/情侣与风格标签 · 点选参考图（已选 <span id="photoRefCount">0</span>）· 点右上角 ⤢ 或双击可放大预览</small></div><div id="photoRefSources"></div><div id="photoRefTabs"></div><div id="photoRefGrid"></div></div><p><textarea id="photoNotes" placeholder="补充构图、光线或拍摄角度（可选）"></textarea></p><button id="photoCopy"></button><p id="photoStatus" role="status"></p><textarea hidden readonly id="photoOutput"></textarea>'
 document.body.append(addPhoto)
 let activeProduct=''
 const photoBoxes=shots.map((shot,i)=>{
@@ -949,14 +979,14 @@ function drawPhotoRefs(){
  const tabs=by('photoRefTabs');tabs.replaceChildren()
  for(const name of wearTabList(photoRefSource)){const tb=document.createElement('button');tb.textContent=name;if(name===photoRefFilter)tb.classList.add('on');tb.onclick=()=>{photoRefFilter=name;drawPhotoRefs()};tabs.append(tb)}
  const grid=by('photoRefGrid');grid.replaceChildren()
- for(const file of wearFiles){
-  const parts=file.split('/');if(parts[0]!==photoRefSource)continue
-  const rest=parts.slice(1).join('/');const folder=rest.includes('/')?rest.split('/')[0]:'根目录'
-  if(photoRefFilter!=='全部'&&(photoRefFilter==='已选'?!worn.has(file):folder!==photoRefFilter))continue
+ const list=filteredWear(photoRefSource,photoRefFilter,worn)
+ for(const file of list){
   const card=document.createElement('button'),im=new Image()
-  im.loading='lazy';im.src='../'+encodeURI(wearBase.slice(8)+file).replaceAll('#','%23').replaceAll('?','%3F')
+  im.loading='lazy';im.src=wearFileUrl(file)
   im.alt=file;card.title=file;im.onerror=()=>{card.hidden=true;worn.delete(file);syncWear()};card.classList.toggle('on',worn.has(file))
   card.append(im)
+  addRefZoomBtn(card,file,()=>filteredWear(photoRefSource,photoRefFilter,worn))
+  card.ondblclick=()=>openRefZoom(filteredWear(photoRefSource,photoRefFilter,worn),file)
   card.onclick=()=>{if(worn.has(file))worn.delete(file);else worn.add(file);card.classList.toggle('on',worn.has(file));syncWear()}
   grid.append(card)
  }
