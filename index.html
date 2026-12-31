@@ -432,7 +432,7 @@ editor.id='editPhoto'
 editor.setAttribute('aria-label','修改图片')
 document.body.append(editor)
 const rows={}
-for(const k of [...new Set(data.slice(2).filter(([n,u])=>u&&n.includes(' / ')).map(([n])=>n.slice(0,2)))].sort()){
+for(const k of [...new Set(data.slice(2).filter(([n,u])=>u&&n.includes(' / ')).map(([n])=>n.slice(0,2)))].sort((a,b)=>(a==='25'?0:1)-(b==='25'?0:1)||a.localeCompare(b))){
 const title=document.createElement('h2'),row=document.createElement('div')
 title.textContent=(data.find(([n])=>n.startsWith(k)&&n.includes(' / '))||[k])[0].split(' / ')[0]
 row.className='row'; rows[k]=row;{title.id='style'+k;title.style.scrollMarginTop='96px'}document.querySelector('section').append(title,row)
@@ -2349,7 +2349,7 @@ window.reviewDesk=(()=>{
  }
  function batchText(){
   const blocks=[]
-  for(const k of Object.keys(rows).sort()){
+  for(const k of Object.keys(rows).sort((a,b)=>(a==='25'?0:1)-(b==='25'?0:1)||a.localeCompare(b))){
    const s=stats(k)
    if(!s.redo.length)continue
    const hero=s.active.find(i=>role(i)===0)
