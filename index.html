@@ -304,6 +304,11 @@ dialog img{max-height:90vh;object-fit:contain;cursor:zoom-out}
   <small id="previewStatus"></small>
   <p id="summary" hidden><b class="sumTitle">待重做清单</b><span class="sumHint">① 在下方卡片勾选要重做的图片（可多选）→ ② 这里自动列出清单 → ③ 点「复制重生成清单」粘贴到对话，AI 会按清单重做并更新本页。点「查看 xx」可跳到对应图片。</span><span id="picks"></span><textarea readonly></textarea><button id="copyList">复制重生成清单</button></p>
  </div>
+ <div id="feishuCovers" hidden>
+  <div class="fcHead"><h2>选品确认款式 · 首图 <small id="fcCount"></small></h2><button id="fcRefresh" type="button">刷新首图</button></div>
+  <div id="fcRow"></div>
+  <p id="fcMsg" role="status"></p>
+ </div>
  <div id="reviewTools">
   <input id="reviewSearch" type="search" aria-label="搜索款式或图片" placeholder="搜索款号、款名、图 89 或图片标签">
   <div id="reviewFilters" role="group" aria-label="按款筛选"></div>
@@ -2707,4 +2712,57 @@ window.reviewDesk=(()=>{
  return {paint,address,roleName,stats,batchText,batchSave,hasMaterialRole,ticket,version,art,setupRole,refRole,beginDesign,role,recover}
 })()
 
+</script>
+<style id="feishu-covers-style">
+#feishuCovers{margin:14px 0 4px;padding:12px 16px 10px;background:#fbf8f3cc;border:1px solid var(--line);border-radius:16px}
+#feishuCovers .fcHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
+#feishuCovers .fcHead h2{margin:0;padding:0;border:0;font-size:17px;display:flex;align-items:center;gap:6px;font-family:var(--serif)}
+#feishuCovers .fcHead small{font-family:inherit;font-size:12px;font-weight:500;color:var(--muted)}
+#fcRefresh{font:inherit;font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--accent-dark);cursor:pointer}
+#fcRefresh:disabled{opacity:.5;cursor:default}
+#fcRow{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+.fcCard{flex:none;width:150px;margin:0;display:flex;flex-direction:column;gap:5px;align-items:center}
+.fcCard button{padding:0;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;width:150px;height:150px;cursor:zoom-in;box-shadow:var(--shadow-sm)}
+.fcCard img{width:100%;height:100%;object-fit:cover;display:block}
+.fcCard figcaption{font-size:12px;line-height:1.35;text-align:center;color:var(--ink);font-weight:600;word-break:break-word}
+#fcMsg{margin:0;font-size:12px;color:var(--muted)}
+#fcMsg:empty{display:none}
+</style>
+<script id="feishu-covers-script">
+(function(){
+ const box=document.getElementById('feishuCovers'),row=document.getElementById('fcRow'),msg=document.getElementById('fcMsg'),cnt=document.getElementById('fcCount'),btn=document.getElementById('fcRefresh');
+ if(!box)return;
+ const base=location.protocol==='file:'?'http://127.0.0.1:8765':'';
+ const zoom=document.getElementById('draftZoom');
+ function render(items){
+  row.replaceChildren();
+  if(!items||!items.length){box.hidden=true;return}
+  box.hidden=false;cnt.textContent='· '+items.length+' 款';
+  for(const it of items){
+   const fig=document.createElement('figure');fig.className='fcCard';
+   const b=document.createElement('button');b.type='button';b.title='点击放大首图';
+   const im=new Image();im.loading='lazy';im.alt=it.code||it.name||'首图';im.src=encodeURI(it.src);
+   im.onclick=()=>{if(zoom){zoom.querySelector('img').src=im.src;zoom.showModal()}else window.open(im.src,'_blank')};
+   b.append(im);
+   const cap=document.createElement('figcaption');cap.textContent=it.code||it.name||'未命名款式';
+   fig.append(b,cap);row.append(fig);
+  }
+  msg.textContent='';
+ }
+ async function load(force){
+  btn.disabled=true;if(!row.children.length){box.hidden=false;msg.textContent='正在从飞书加载选品确认款式首图…'}
+  try{
+   let j=null;
+   try{const r=await fetch(base+'/api/feishu-covers'+(force?'?force=1':''),{cache:'no-store'});if(r.ok)j=await r.json()}catch(e){}
+   if(!j||!j.ok){
+    try{const r2=await fetch('feishu_covers.json',{cache:'no-store'});if(r2.ok)j=await r2.json()}catch(e){}
+   }
+   if(j&&j.ok&&Array.isArray(j.items)){render(j.items)}
+   else{box.hidden=false;msg.textContent=(j&&j.error)?('加载失败：'+j.error):'未读取到飞书首图（需要启动本地服务并登录飞书）'}
+  }catch(e){box.hidden=false;msg.textContent='加载失败：'+e.message}
+  finally{btn.disabled=false}
+ }
+ btn.onclick=()=>load(true);
+ load(false);
+})();
 </script>
