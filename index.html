@@ -1083,7 +1083,7 @@ el('brief').onclick=async()=>{
   '请根据以下参考图衍生 '+qty+' 款原创戒指。',
   referencePrompt(false),
   el('direction').value.trim()||'拉开轮廓、戒肩与镶嵌结构的差异。',
-  ringDetailNote().trim(), idea.materialPrompt(false),
+  ringDetailNote().trim(), idea.materialPrompt(false), (window.extraDesignPrompt?window.extraDesignPrompt():''),
   '先明确戒臂如何过渡到戒面、主要轮廓、留白与镶嵌支撑。避免大红石厚框徽章、四粗尖爪乳白圆珠宽戒及对称尖底黑心徽章。戒面低贴戒圈外缘，指孔畅通，边缘倒圆。无文字、品牌或水印。',
   concept?'仅生成 '+qty+' 张独立 1:1 戒指设计稿，一款一张，浅米白天然大理石台面，斜侧展示戒面和戒圈。'+heftRule+'逐款检查结构和原创差异，保存到 D:/etsy/文件/_design_drafts/ 。暂不出组图、不进入产品页、不上传飞书。':[
   '每款按以下顺序分别生成 5 张独立的 1:1 图片，共 '+qty*5+' 张，不拼图。\n'+shots.join('\n'),
@@ -2854,5 +2854,133 @@ window.reviewDesk=(()=>{
  }
  // expose for other scripts / tests
  window.publicImageUrl=toPublic;
+})();
+</script>
+<style id="design-extra-style">
+#designSource.dragging{outline:2px dashed var(--accent);outline-offset:4px;border-radius:12px}
+#refUploadBtn{white-space:nowrap}
+#idea .rvDesign select{max-width:180px}
+</style>
+<script id="design-extra-script">
+(function(){
+ const idea=document.getElementById('idea');if(!idea)return;
+ // ---- extra design controls ----
+ const rv=idea.querySelector('.rvDesign');
+ if(rv&&!document.getElementById('designComplexity')){
+  const mk=(id,label,opts,idx)=>{
+   const lab=document.createElement('label');lab.textContent=label+' ';
+   const sel=document.createElement('select');sel.id=id;
+   opts.forEach((o,i)=>sel.add(new Option(o[0],String(i))));
+   sel.value=String(idx);lab.append(sel);rv.append(lab);return sel;
+  };
+  mk('designComplexity','设计复杂度',[
+   ['简约','外轮廓干净概括，装饰集中在一到两处，靠体量与留白取胜'],
+   ['精致','主体清晰，层次和细刻均匀分布，细节密度适中'],
+   ['复杂','多层结构、纹样与镶嵌交错，细节丰富但主次分明'],
+   ['重工','厚实用料与深浮雕、微雕叠加，层次分明，细节密度高']
+  ],1);
+  mk('designTheme','主题灵感',[
+   ['跟随参考','从参考图的核心元素出发'],
+   ['神话','从神话意象中提取造型与象征，避免直接照搬常见图腾'],
+   ['建筑','从建筑结构、窗棂、飞扶壁与装饰中提取几何语言'],
+   ['动物','从动物的骨骼、角、翼、爪与姿态提取轮廓和结构'],
+   ['自然','从植物、花卉、藤蔓、山海与天气中提取生长与缠绕逻辑'],
+   ['宗教','从宗教纹饰与仪式器物中提取庄重感，不做直接复制'],
+   ['情感','把情绪与关系转化为牵引、包裹、破碎或连接的结构'],
+   ['奇幻','从奇幻生物与超现实意象中提取非日常结构'],
+   ['死亡美学','从骷髅、骨骼、棺椁等死亡意象中提取力量感与层次']
+  ],0);
+  mk('designDifficulty','生产难度',[
+   ['常规','常规失蜡铸造与手工抛光可完成，连接有支撑'],
+   ['易生产','结构简洁稳固，优先包镶/简单镂空/厚实连接，避免悬空细丝与活动机关'],
+   ['高难','允许复杂镂空、多层叠带与精细微雕，但必须可生产、可佩戴'],
+   ['不限','以设计效果优先，同时保证结构合理可佩戴']
+  ],0);
+  mk('designSeries','系列化设计',[
+   ['单款独立','每款各自独立，不要求系列呼应'],
+   ['同主题系列','同批款式共享主题元素与设计语言，但轮廓与结构各不相同']
+  ],0);
+  const dl=document.createElement('label');dl.innerHTML='<input type="checkbox" id="designDedupe" checked>避开已有款式';
+  rv.append(dl);
+ }
+ window.extraDesignPrompt=function(){
+  const val=id=>{const e=document.getElementById(id);return e?e.value:''};
+  const pick=(id,opts)=>{const e=document.getElementById(id);return e&&opts[+e.value]?opts[+e.value]:''};
+  const parts=[];
+  const cx=pick('designComplexity',[
+   '设计复杂度：简约，外轮廓干净概括，装饰集中在一到两处，靠体量与留白取胜',
+   '设计复杂度：精致，主体清晰，层次和细刻均匀分布，细节密度适中',
+   '设计复杂度：复杂，多层结构、纹样与镶嵌交错，细节丰富但主次分明',
+   '设计复杂度：重工，厚实用料与深浮雕、微雕叠加，层次分明，细节密度高'
+  ]);
+  const th=pick('designTheme',[
+   '','主题灵感：神话，从神话意象中提取造型与象征，避免直接照搬常见图腾',
+   '主题灵感：建筑，从建筑结构、窗棂、飞扶壁与装饰中提取几何语言',
+   '主题灵感：动物，从动物的骨骼、角、翼、爪与姿态提取轮廓和结构',
+   '主题灵感：自然，从植物、花卉、藤蔓、山海与天气中提取生长与缠绕逻辑',
+   '主题灵感：宗教，从宗教纹饰与仪式器物中提取庄重感，不做直接复制',
+   '主题灵感：情感，把情绪与关系转化为牵引、包裹、破碎或连接的结构',
+   '主题灵感：奇幻，从奇幻生物与超现实意象中提取非日常结构',
+   '主题灵感：死亡美学，从骷髅、骨骼、棺椁等死亡意象中提取力量感与层次'
+  ]);
+  const df=pick('designDifficulty',[
+   '生产难度：常规，常规失蜡铸造与手工抛光可完成，连接有支撑',
+   '生产难度：易生产，结构简洁稳固，优先包镶/简单镂空/厚实连接，避免悬空细丝与活动机关',
+   '生产难度：高难，允许复杂镂空、多层叠带与精细微雕，但必须可生产、可佩戴',
+   '生产难度：不限，以设计效果优先，同时保证结构合理可佩戴'
+  ]);
+  const se=pick('designSeries',['','系列化设计：同批款式共享主题元素与设计语言，但轮廓和结构各不相同']);
+  for(const x of [cx,th,df,se])if(x)parts.push(x);
+  const dedupe=document.getElementById('designDedupe');
+  if(dedupe&&dedupe.checked){
+   try{
+    const titles=[...new Set((typeof data!=='undefined'?data:[]).slice(2).filter(([n,u])=>u&&n.includes(' / ')).map(([n])=>n.split(' / ')[0]))];
+    if(titles.length)parts.push('避开已有款式（不要同底座换皮或重复已有造型）：'+titles.join('、'));
+   }catch(e){}
+  }
+  return parts.length?parts.join('；')+'。':'';
+ };
+ // ---- upload design references (file picker / drag&drop / paste) ----
+ const srcBox=document.getElementById('designSource');
+ async function fileToData(f){return await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(Error('读取失败'));r.readAsDataURL(f)})}
+ async function uploadRefFiles(list){
+  const files=[...list].filter(f=>/^image\//.test(f.type||''));
+  const note=document.getElementById('refNotice');
+  if(!files.length)return;
+  if(note)note.textContent='正在上传参考图…';
+  try{
+   const payload=[];
+   for(const f of files.slice(0,12))payload.push({name:f.name,data:await fileToData(f)});
+   const api=location.protocol==='file:'?'http://127.0.0.1:8765':'';
+   const r=await fetch(api+'/api/design-upload',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({files:payload})});
+   const j=await r.json();
+   if(!j.ok)throw Error(j.error||'上传失败');
+   try{const rr=await fetch(api+'/api/design-refs',{cache:'no-store'});const jj=await rr.json();if(jj&&jj.ok&&Array.isArray(jj.refs))designRefs=jj.refs}catch(e){}
+   if(typeof renderDesignRefs==='function')renderDesignRefs();
+   const tab=[...document.querySelectorAll('#refTabs button')].find(b=>b.textContent==='上传');
+   if(note)note.textContent='已上传 '+j.added.length+' 张参考图'+(tab?'，可在「上传」分类中查看。':'。');
+   if(typeof toast==='function')toast('已上传 '+j.added.length+' 张参考图');
+  }catch(e){
+   if(note)note.textContent='上传失败：'+e.message+(location.protocol==='file:'||/^https?:/.test(location.protocol)?'（需本地选图服务；GitHub Pages 为静态页，不能上传参考图）':'');
+  }
+ }
+ if(srcBox&&!document.getElementById('refUploadBtn')){
+  const row=srcBox.querySelector('.refRow');
+  if(row){
+   const btn=document.createElement('button');btn.id='refUploadBtn';btn.type='button';btn.textContent='上传参考图';btn.title='上传本地图片作为设计参考（也可拖入或粘贴图片）';
+   const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.multiple=true;inp.hidden=true;
+   row.append(btn,inp);
+   btn.onclick=()=>inp.click();
+   inp.onchange=()=>{uploadRefFiles(inp.files);inp.value=''};
+   srcBox.addEventListener('dragover',e=>{e.preventDefault();srcBox.classList.add('dragging')});
+   srcBox.addEventListener('dragleave',e=>{if(!srcBox.contains(e.relatedTarget))srcBox.classList.remove('dragging')});
+   srcBox.addEventListener('drop',e=>{e.preventDefault();srcBox.classList.remove('dragging');if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length)uploadRefFiles(e.dataTransfer.files)});
+  }
+ }
+ idea.addEventListener('paste',e=>{
+  const items=[...(e.clipboardData&&e.clipboardData.items||[])];
+  const files=items.filter(it=>it.kind==='file'&&/^image\//.test(it.type)).map(it=>it.getAsFile()).filter(Boolean);
+  if(files.length){e.preventDefault();uploadRefFiles(files)}
+ });
 })();
 </script>
