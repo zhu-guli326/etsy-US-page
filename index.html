@@ -347,7 +347,7 @@ dialog img{max-height:90vh;object-fit:contain;cursor:zoom-out}
   <div class="gstep"><b>02</b><div><h3>标记重做</h3><p>勾选需要重新生成的图片（可多选），点顶部「查看待重做」看清单并复制；或点卡片「重新生成」打开修改弹窗写修改意见，点「确认修改」把图片和提示词复制到对话里重做。</p></div></div>
   <div class="gstep"><b>03</b><div><h3>新增图片</h3><p>每组「＋ 新增图片」→ 勾选类别（01 主图 / 02 上身图 / 03 细节图 / 04 氛围图 / 05 白底图），可选上身图参考（女款 / 男款 / 情侣 + 风格标签）→「复制提示词」或「确认」下载任务单，粘贴到对话生成，生成后追加到本组。</p></div></div>
   <div class="gstep"><b>04</b><div><h3>上传图片</h3><p>每组「上传图片」可直接从本地选图（可多选）加入本组，同时自动保存到对应的产品文件夹。</p></div></div>
-  <div class="gstep"><b>05</b><div><h3>整组确认</h3><p>按五类用途检查缺图，可手动调整分类。整组确认前请核对预览，只会按顺序上传正式图片至飞书「产品图」。备选图和回收站图片保留在本地。进度可在任务中心查看。</p></div></div>
+  <div class="gstep"><b>05</b><div><h3>整组确认</h3><p>按五类用途检查缺图，可手动调整分类。整组确认前请核对预览，只会按顺序上传正式图片至飞书「产品图」。备选图保留在本地、不上传飞书。进度可在任务中心查看。</p></div></div>
   <div class="gstep"><b>06</b><div><h3>删除</h3><p>卡片「删除」或大图底部「删除」：确认后会直接删除本地图片文件和页面条目，不可恢复。</p></div></div>
   <div class="gstep"><b>07</b><div><h3>先选款再拍五图</h3><p>设计新款时可给每张辅助图指定用途。勾选「先看设计稿」可先生成每款一张的指令，导入设计稿库后再选择喜欢的款式。筛选记录、排序与任务指令保存在本机当前浏览器。</p></div></div>
  </div>
@@ -2531,7 +2531,7 @@ window.reviewDesk=(()=>{
   if(s.redo.length||!s.active.length)return
   open('confirm','核对上传 · '+title(k))
   const info=hint(s.active.length+' 张正式图将按下列顺序替换飞书「产品图」，不改「首图」。'+
-    (s.all.length-s.active.length?'另有 '+(s.all.length-s.active.length)+' 张备选或回收站图片不上传。':'')+
+    (s.all.length-s.active.length?'另有 '+(s.all.length-s.active.length)+' 张备选图片不上传。':'')+
     '确认后整组从选图页移除，原图保留在本地。')
   const grid=node('div','rvGrid')
   s.active.forEach((i,n)=>{
