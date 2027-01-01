@@ -348,7 +348,7 @@ dialog img{max-height:90vh;object-fit:contain;cursor:zoom-out}
   <div class="gstep"><b>03</b><div><h3>新增图片</h3><p>每组「＋ 新增图片」→ 勾选类别（01 主图 / 02 上身图 / 03 细节图 / 04 氛围图 / 05 白底图），可选上身图参考（女款 / 男款 / 情侣 + 风格标签）→「复制提示词」或「确认」下载任务单，粘贴到对话生成，生成后追加到本组。</p></div></div>
   <div class="gstep"><b>04</b><div><h3>上传图片</h3><p>每组「上传图片」可直接从本地选图（可多选）加入本组，同时自动保存到对应的产品文件夹。</p></div></div>
   <div class="gstep"><b>05</b><div><h3>整组确认</h3><p>按五类用途检查缺图，可手动调整分类。整组确认前请核对预览，只会按顺序上传正式图片至飞书「产品图」。备选图和回收站图片保留在本地。进度可在任务中心查看。</p></div></div>
-  <div class="gstep"><b>06</b><div><h3>回收站</h3><p>整组确认前可以从回收站恢复。只有选择「永久删除」并确认，才会删除本地原图。</p></div></div>
+  <div class="gstep"><b>06</b><div><h3>删除</h3><p>卡片「删除」或大图底部「删除」：确认后会直接删除本地图片文件和页面条目，不可恢复。</p></div></div>
   <div class="gstep"><b>07</b><div><h3>先选款再拍五图</h3><p>设计新款时可给每张辅助图指定用途。勾选「先看设计稿」可先生成每款一张的指令，导入设计稿库后再选择喜欢的款式。筛选记录、排序与任务指令保存在本机当前浏览器。</p></div></div>
  </div>
  <div class="guideFoot">
@@ -356,7 +356,7 @@ dialog img{max-height:90vh;object-fit:contain;cursor:zoom-out}
   <div class="guideBtns"><button id="guideSkip">关闭</button><button id="guideOk">开始分步引导</button></div>
  </div>
 </dialog>
-<div id=toast></div><div id="hoverPreview"><img alt=""></div><dialog id="zoomDlg"><img><button id="zoomPrev" class="zoomBtn" aria-label="上一张">‹</button><button id="zoomNext" class="zoomBtn" aria-label="下一张">›</button><span id="zoomIdx"></span><div id="zoomBar"><button id="zoomEdit">✎ 编辑此图</button><button id="zoomVersions">历史版本</button><button id="zoomDel">移入回收站</button><button id="zoomUp">＋ 上传新图</button></div></dialog><dialog id="revDialog"><button id="revClose" style="float:right">关闭</button><h3>修改请求</h3><img id="revImg"><textarea id="revText" readonly></textarea><p id="revMsg" role="status"></p><button id="revPic">单独复制图片</button><button id="revWords">单独复制提示词</button></dialog><script>
+<div id=toast></div><div id="hoverPreview"><img alt=""></div><dialog id="zoomDlg"><img><button id="zoomPrev" class="zoomBtn" aria-label="上一张">‹</button><button id="zoomNext" class="zoomBtn" aria-label="下一张">›</button><span id="zoomIdx"></span><div id="zoomBar"><button id="zoomEdit">✎ 编辑此图</button><button id="zoomVersions">历史版本</button><button id="zoomDel">删除</button><button id="zoomUp">＋ 上传新图</button></div></dialog><dialog id="revDialog"><button id="revClose" style="float:right">关闭</button><h3>修改请求</h3><img id="revImg"><textarea id="revText" readonly></textarea><p id="revMsg" role="status"></p><button id="revPic">单独复制图片</button><button id="revWords">单独复制提示词</button></dialog><script>
 const previews={}
 function countLoaded(){
  const imgs=[...document.querySelectorAll('section article img')];
@@ -914,7 +914,7 @@ by('delOk').onclick=async()=>{
   data[i]=["",""]
   if(record[i]){record[i].a.remove();delete record[i]}
   if(boxes[i])boxes[i]=null
-  update()
+  update();try{window.reviewDesk&&window.reviewDesk.paint&&window.reviewDesk.paint()}catch(err){}
   try{const v=await(await fetch(API+'/api/html-version',{cache:'no-store'})).json();if(v&&v.mtime)pageVer=v.mtime}catch{}
   toast('已删除并从页面移除')
  }catch(e){toast('删除失败：'+e.message)}
@@ -1225,7 +1225,7 @@ document.querySelector('#zoomUp').onclick=e=>{e.stopPropagation();const i=zoomLi
   {t:'设计新款 · 选择参考图',d:'点「选择参考图」多选图片。第一张是主参考，点缩略图可以更换。默认保留材质和工艺，勾选项会写进提示词。',prep:ensureIdeaOpen,el:()=>{const idea=ideaEl();return idea?(idea.querySelector('#designSource')||idea.querySelector('#refToggle')):null},pad:10},
   {t:'设计新款 · 参考图与生成指令',d:'需要改金属或宝石时再选材质图。可以先选「先看设计稿」生成每款一张的指令，也可以直接复制五图指令。在本项目对话中粘贴即可。',el:()=>{const idea=ideaEl();return idea?(idea.querySelector('#brief')||idea.querySelector('#direction')):null},pad:10},
   {t:'通用设计提示词',d:'通用首饰和情侣对戒沿用已选参考图。选择品类和造型手法，点「预览与编辑」检查中英文提示词，再复制全文。',prep:async()=>{await ensureIdeaOpen();const idea=ideaEl();if(!idea)return;const tab=idea.querySelector('#ideaTabs button[data-tab="design"]');if(tab&&tab.getAttribute('aria-pressed')!=='true'){tab.click();state.switchedTab=true;await sleep(350);}const d=idea.querySelector('#ideaDraft');if(d)d.hidden=true;const host=idea.querySelector('#pairHost');if(host)host.hidden=false;const pair=document.getElementById('pairLibrary');if(pair&&!pair.open){try{pair.show()}catch(e){}}idea.scrollTop=0;bringTourTop();},el:()=>document.querySelector('#prFinishes'),pad:10},
-  {t:'删除 / 回收',d:'移入回收站后可以恢复。只有在回收站内确认永久删除才会移除本地原图。',prep:async()=>{await closeIdeaIfOpened();await sleep(150);},el:()=>{const a=firstArticle();if(!a)return null;const btns=[...a.querySelectorAll('.actions button')];return btns.find(b=>b.textContent.includes('回收站'))||a},pad:8}
+  {t:'删除',d:'点卡片「删除」或大图底部「删除」，确认后会同时删除本地图片文件和页面条目，不可恢复。',prep:async()=>{await closeIdeaIfOpened();await sleep(150);},el:()=>{const a=firstArticle();if(!a)return null;const btns=[...a.querySelectorAll('.actions button')];return btns.find(b=>b.textContent.trim()==='删除')||a},pad:8}
  ];
  function place(){
   const t=steps[state.at];
@@ -2208,7 +2208,7 @@ main article .actions .rvPurge{color:var(--danger);background:#f4e7e2}
 // Product review state uses image URLs so that reused empty slots cannot inherit an edit.
 window.reviewDesk=(()=>{
  const names=['主图','上身图','细节图','氛围图','白底图','未分类']
- const types=['全部','待补图','待重做','可确认','有备选','回收站']
+ const types=['全部','待补图','待重做','可确认','有备选','已删除']
  const $=id=>document.getElementById(id)
  const node=(tag,cls='',text='')=>{const x=document.createElement(tag);x.className=cls;x.textContent=text;return x}
  const button=(text,fn,cls='')=>{const b=node('button',cls,text);b.type='button';b.onclick=fn;return b}
@@ -2221,7 +2221,7 @@ window.reviewDesk=(()=>{
  const title=k=>data.find(([n,url],i)=>i>=2&&url&&n.startsWith(k+' · '))?.[0].split(' / ')[0]||k
  const meta=read('jewel-review-v1',{})
  const noteFor=i=>meta[path(i)]||{}
- for(const index of Object.keys(record))if(noteFor(+index).recycled)bin.add(+index)
+ bin.clear()
  const mark=(i,patch)=>{meta[path(i)]={...noteFor(i),...patch}}
  const state=read('jewel-inspiration-v1',{})
  let log=read('jewel-task-log-v1',[])
@@ -2318,10 +2318,7 @@ window.reviewDesk=(()=>{
   save()
  }
  function recover(i){
-  if(bin.has(i)){bin.delete(i);toast('已恢复图 '+num(i))}
-  else{bin.add(i);record[i].b.checked=false;toast('图 '+num(i)+' 已移入回收站，可在整组确认前恢复')}
-  mark(i,{recycled:bin.has(i)})
-  save()
+  askDelete(i)
  }
  const rankText=s=>s.missing.length?'缺 '+s.missing.map(n=>names[n]).join('、'):'五类齐全'
  const canMap=k=>server.groups.includes(k)
@@ -2355,9 +2352,9 @@ window.reviewDesk=(()=>{
     c.alt.textContent=m.alt?'备选 · 转为正式':'设为备选';c.alt.classList.toggle('on',!!m.alt)
     c.tools.hidden=inBin
     r.a.draggable=!inBin
-    r.del.textContent=inBin?'恢复':'移入回收站'
-    r.del.onclick=()=>recover(i)
-    c.erase.hidden=!inBin
+    r.del.textContent='删除'
+    r.del.onclick=()=>askDelete(i)
+    c.erase.hidden=true
     r.b.title='勾选表示此图需要重做'
    }
   }
@@ -2366,7 +2363,7 @@ window.reviewDesk=(()=>{
   $('emptyReview').hidden=seen>0
   $('emptyReview').textContent=inBin?'回收站没有匹配的图片。':'没有符合条件的款式。'
   $('zoomEdit').hidden=inBin
-  $('zoomDel').textContent=inBin?'恢复':'移入回收站'
+  $('zoomDel').textContent='删除'
   if(!summary.hidden)$('summary').querySelector('textarea').value=batchText()||'还没有选中图片'
  }
  function setFilter(i){
@@ -2397,7 +2394,8 @@ window.reviewDesk=(()=>{
  const roleName=i=>names[role(i)]
  const filters=types.map((text,i)=>{
   const b=button(text,()=>setFilter(i))
-  $('reviewFilters').append(b);return b
+  $('reviewFilters').append(b);if(i===5){b.hidden=true;b.style.display='none'}
+  return b
  })
  $('reviewSearch').oninput=paint
  $('reviewSearch').onkeydown=e=>{if(e.key==='Escape'){$('reviewSearch').value='';paint()}}
@@ -2432,8 +2430,8 @@ window.reviewDesk=(()=>{
    a.querySelector('.actions').before(actions)
    a.querySelector('.actions').append(erase)
    r.extra.prepend(button('对比版本',()=>versions(i)))
-   r.extra.querySelector('.danger').textContent='移入回收站'
-   r.extra.querySelector('.danger').onclick=()=>{editor.close();recover(i)}
+   r.extra.querySelector('.danger').textContent='删除此图'
+   r.extra.querySelector('.danger').onclick=()=>{editor.close();askDelete(i)}
    cards[i]={kind,alt,tools:actions,erase}
    a.ondragstart=e=>{
     if(inBin||e.target.closest('button,select,input')){e.preventDefault();return}
@@ -2445,8 +2443,8 @@ window.reviewDesk=(()=>{
    a.ondragend=()=>{dragging=null;row.querySelectorAll('.dropHere').forEach(x=>x.classList.remove('dropHere'))}
   }
  }
- $('zoomDel').textContent='移入回收站'
- $('zoomDel').onclick=e=>{e.stopPropagation();const i=zoomList[zoomPos];d.close();recover(i)}
+ $('zoomDel').textContent='删除'
+ $('zoomDel').onclick=e=>{e.stopPropagation();const i=zoomList[zoomPos];d.close();askDelete(i)}
  $('zoomEdit').onclick=e=>{e.stopPropagation();const i=zoomList[zoomPos];d.close();record[i]?.redo.click()}
 
  function pic(src,alt){
