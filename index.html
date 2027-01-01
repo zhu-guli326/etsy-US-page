@@ -2770,10 +2770,11 @@ window.reviewDesk=(()=>{
   row.replaceChildren();
   if(!items||!items.length){box.hidden=true;return}
   box.hidden=false;cnt.textContent='· '+items.length+' 款';
+  let ci=0;
   for(const it of items){
    const fig=document.createElement('figure');fig.className='fcCard';
    const b=document.createElement('button');b.type='button';b.title='点击放大首图';
-   const im=new Image();im.loading='lazy';im.alt=it.code||it.name||'首图';im.src=encodeURI(it.src);
+   const im=new Image();im.loading=(ci++<12?'eager':'lazy');im.alt=it.code||it.name||'首图';im.src=encodeURI(it.src);
    im.onclick=()=>{if(zoom){zoom.querySelector('img').src=im.src;zoom.showModal()}else window.open(im.src,'_blank')};
    b.append(im);
    const cap=document.createElement('figcaption');cap.textContent=it.code||it.name||'未命名款式';
