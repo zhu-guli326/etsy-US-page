@@ -2546,7 +2546,7 @@ window.reviewDesk=(()=>{
    const token=sequence
    await status()
    if(sequence!==token||!space.open)return
-   if(!online){send.disabled=false;return feedback('服务未更新，已拦截本次上传以保护图片顺序。请重启选图服务后再试。')}
+   if(!online){send.disabled=false;return feedback('未连接最新版本地选图服务，已拦截上传：请在该电脑运行最新的 文件/select_server.py（python 文件/select_server.py 8765），再打开 http://127.0.0.1:8765/文件/select.html；GitHub Pages 静态页不支持整组确认上传。')}
    const expected=byGroup(k).map(i=>[i,path(i)])
    const opts={ordered:s.active,expected,skip:s.all.filter(i=>!s.active.includes(i))}
    hide();await groupConfirm(k,opts)
@@ -2794,5 +2794,65 @@ window.reviewDesk=(()=>{
  }
  btn.onclick=()=>load(true);
  load(false);
+})();
+</script>
+<style id="img-link-style">
+#zoomBar #zoomLink{white-space:nowrap}
+#idea #refStrip .refLink{display:block;width:100%;color:var(--accent);padding:2px}
+</style>
+<script id="img-link-script">
+(function(){
+ const PAGES_BASE='https://zhu-guli326.github.io/etsy-US-page/';
+ function encPath(p){return p.split('/').map(encodeURIComponent).join('/')}
+ function toPublic(u){
+  if(!u)return '';
+  if(/^https?:\/\//i.test(u)){
+   try{const url=new URL(u);const m=url.pathname.match(/\/%E6%96%87%E4%BB%B6\/(.*)$/)||url.pathname.match(/\/文件\/(.*)$/);if(m)return PAGES_BASE+'%E6%96%87%E4%BB%B6/'+m[1];return u}catch(e){return u}
+  }
+  if(/^data:/i.test(u))return '';
+  let p=u.split('#')[0].split('?')[0];
+  try{p=decodeURIComponent(p)}catch(e){}
+  if(p.startsWith('../'))p=p.slice(3);
+  else if(p.startsWith('/'))p=p.slice(1);
+  else if(!p.startsWith('文件/'))p='文件/'+p;
+  return PAGES_BASE+encPath(p);
+ }
+ async function copyText(t){
+  try{await navigator.clipboard.writeText(t);return true}catch(e){
+   const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;left:-9999px;top:0';document.body.append(ta);ta.select();
+   let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();return ok;
+  }
+ }
+ function say(m){try{if(typeof toast==='function')toast(m);else alert(m)}catch(e){}}
+ function currentProductUrl(){
+  try{const i=zoomList[zoomPos];if(typeof data!=='undefined'&&data[i]&&data[i][1])return toPublic(data[i][1])}catch(e){}
+  const im=document.querySelector('#zoomDlg img');
+  if(im){const s=im.getAttribute('src')||im.src;const m=String(s).match(/\/%E6%96%87%E4%BB%B6\/(.*)$/)||String(s).match(/\/文件\/(.*)$/);if(m)return PAGES_BASE+'%E6%96%87%E4%BB%B6/'+m[1];return toPublic(s)}
+  return '';
+ }
+ function addZoomLink(){
+  const bar=document.getElementById('zoomBar');if(!bar||document.getElementById('zoomLink'))return;
+  const b=document.createElement('button');b.id='zoomLink';b.type='button';b.textContent='🔗 复制图片链接';b.title='复制公开图片链接，对方可直接点开或用 AI 编辑';
+  b.onclick=async e=>{e.stopPropagation();const u=currentProductUrl();if(!u)return say('这张图没有可分享的链接');const ok=await copyText(u);say(ok?('已复制图片链接：'+u):'复制失败，请手动复制链接');};
+  bar.append(b);
+ }
+ addZoomLink();
+ // reference strip: add a "复制链接" button beside each 复制图片 button
+ const strip=document.getElementById('refStrip');
+ if(strip){
+  const addLinks=()=>{
+   for(const wrap of strip.children){
+    if(wrap.querySelector('.refLink'))continue;
+    const copyBtn=wrap.querySelector('.refCopy');const img=wrap.querySelector('img');
+    if(!copyBtn||!img)continue;
+    const b=document.createElement('button');b.type='button';b.className='refLink';b.textContent='复制链接';b.title='复制公开图片链接，可直接点开或用 AI 编辑';
+    b.onclick=async e=>{e.stopPropagation();const u=toPublic(img.getAttribute('src')||img.src);if(!u)return say('这张图没有可分享的链接');const ok=await copyText(u);say(ok?('已复制图片链接：'+u):'复制失败，请手动复制链接');};
+    wrap.append(b);
+   }
+  };
+  const mo=new MutationObserver(addLinks);mo.observe(strip,{childList:true,subtree:true});addLinks();
+ }
+ // expose for other scripts / tests
+ window.publicImageUrl=toPublic;
 })();
 </script>
